@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hernani Joias · Catálogo de Joias em Ouro</title>
-  <meta name="description" content="Catálogo online da Hernani Joias: alianças, anéis de noivado, colares, brincos, pulseiras e pingentes em ouro 18k.">
+  <title>Hernani Joias · Catálogo de Alianças em Ouro</title>
+  <meta name="description" content="Catálogo online de alianças da Hernani Joias: alianças em ouro 18k feitas sob medida.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:title" content="Hernani Joias · Catálogo">
-  <meta property="og:description" content="Joias em ouro 18k. Conheça nossos modelos.">
+  <meta property="og:description" content="Alianças em ouro 18k feitas sob medida. Conheça nossos modelos.">
   <meta property="og:image" content="img/logo/og-image.png">
   <link rel="icon" type="image/png" href="img/logo/favicon.png">
   <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
@@ -21,7 +21,7 @@
 
   <!-- ===== Faixa de aviso ===== -->
   <div class="announce">
-    <p>Joias em ouro 18k · Atendimento personalizado pelo <a href="https://instagram.com/hernanijoias" target="_blank" rel="noopener">@hernanijoias</a></p>
+    <p>Alianças em ouro 18k feitas sob medida · Atendimento personalizado pelo <a href="https://instagram.com/hernanijoias" target="_blank" rel="noopener">@hernanijoias</a></p>
   </div>
 
   <!-- ===== Cabeçalho: logo à esquerda, nome no centro ===== -->
@@ -64,8 +64,8 @@
       <div class="banner__text">
         <p class="eyebrow">Coleção Noivos</p>
         <h1 id="banner-titulo">O seu para sempre<br>começa com um <em>sim</em></h1>
-        <p class="banner__lead">Alianças, solitários e joias para a noiva em ouro 18k, para celebrar cada capítulo da história de vocês.</p>
-        <button class="btn btn--dark" type="button" data-colecao="noivos">Ver coleção noivos</button>
+        <p class="banner__lead">Alianças em ouro 18k feitas sob medida, para celebrar cada capítulo da história de vocês.</p>
+        <button class="btn btn--dark" type="button" data-colecao="noivos">Ver as alianças</button>
       </div>
       <div class="banner__art" id="banner-arte">
         <img src="img/banner/aliancas.svg" alt="Ilustração de duas alianças de ouro entrelaçadas" width="600" height="460">
@@ -73,14 +73,14 @@
     </div>
   </section>
 
-  <!-- ===== Atalhos do grande dia ===== -->
+  <!-- ===== Atalhos por estilo de aliança ===== -->
   <section class="shortcuts" aria-labelledby="atalhos-titulo">
-    <h2 id="atalhos-titulo" class="section-title">Para o grande dia</h2>
+    <h2 id="atalhos-titulo" class="section-title">Escolha o estilo da aliança</h2>
     <ul class="shortcuts__list">
-      <li><button type="button" class="tile" data-categoria="alianca" data-noivos><span class="tile__img"><img src="img/placeholders/anel.svg" alt="" loading="lazy"></span><span class="tile__label">Alianças</span></button></li>
-      <li><button type="button" class="tile" data-categoria="anel" data-noivos><span class="tile__img"><img src="img/placeholders/anel.svg" alt="" loading="lazy"></span><span class="tile__label">Solitários</span></button></li>
-      <li><button type="button" class="tile" data-categoria="brinco" data-noivos><span class="tile__img"><img src="img/placeholders/brinco.svg" alt="" loading="lazy"></span><span class="tile__label">Brincos para noiva</span></button></li>
-      <li><button type="button" class="tile" data-categoria="colar" data-noivos><span class="tile__img"><img src="img/placeholders/colar.svg" alt="" loading="lazy"></span><span class="tile__label">Colares para noiva</span></button></li>
+      <li><button type="button" class="tile" data-categoria="lisa"><span class="tile__img"><img src="img/produtos/par-aliancas-tradicionais/1-fundo-branco.jpg" alt="" loading="lazy"></span><span class="tile__label">Lisas</span></button></li>
+      <li><button type="button" class="tile" data-categoria="friso"><span class="tile__img"><img src="img/produtos/alianca-ranhurada/1-fundo-branco.jpg" alt="" loading="lazy"></span><span class="tile__label">Com frisos</span></button></li>
+      <li><button type="button" class="tile" data-categoria="pedra"><span class="tile__img"><img src="img/produtos/par-aliancas-friso-pedra/1-fundo-branco.jpg" alt="" loading="lazy"></span><span class="tile__label">Com pedras</span></button></li>
+      <li><button type="button" class="tile" data-categoria="texturizada"><span class="tile__img"><img src="img/produtos/par-aliancas-diamantadas/1-fundo-branco.jpg" alt="" loading="lazy"></span><span class="tile__label">Texturizadas</span></button></li>
     </ul>
   </section>
 
@@ -90,7 +90,7 @@
       <a href="#topo">Início</a><span aria-hidden="true">/</span><span id="trilha-atual">Catálogo</span>
     </nav>
     <div class="catalog__head">
-      <h2 class="catalog__title" id="titulo-lista">Todas as joias</h2>
+      <h2 class="catalog__title" id="titulo-lista">Todas as alianças</h2>
       <p class="catalog__count" id="contagem" aria-live="polite"></p>
     </div>
 
@@ -104,12 +104,12 @@
           </button>
         </div>
         <fieldset class="filters__group">
-          <legend>Categoria</legend>
+          <legend>Estilo</legend>
           <div id="filtro-categorias"></div>
         </fieldset>
         <fieldset class="filters__group">
           <legend>Coleção</legend>
-          <label class="check"><input type="checkbox" id="filtro-noivos"><span>Noivos</span></label>
+          <label class="check" hidden style="display:none"><input type="checkbox" id="filtro-noivos"><span>Noivos</span></label>
           <label class="check"><input type="checkbox" id="filtro-novidades"><span>Novidades</span></label>
           <label class="check"><input type="checkbox" id="filtro-favoritos"><span>Meus favoritos</span></label>
         </fieldset>
