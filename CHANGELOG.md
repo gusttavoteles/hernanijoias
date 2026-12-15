@@ -27,8 +27,9 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
   Friso e Pedra). A Aliança Ranhurada passou para o topo da lista.
 
 ### Não incluído
-- 3 fotos repetidas, 2 vídeos e 5 imagens que eram capturas de tela de outras lojas ou mostravam a marca
-  gravada de outra joalheria (Bvlgari), para não divulgar como da Hernani Joias peças e fotos de terceiros.
+- 3 fotos repetidas, 2 quadros de vídeo iguais a fotos já usadas e os 2 vídeos.
+- 5 capturas de tela de Instagram, sites e anúncios de outras lojas, e 2 fotos de anéis com a marca
+  Bvlgari gravada, para não divulgar como da Hernani Joias peças e fotos de terceiros.
 
 ## [2.1.0] · 2026-12-15
 
