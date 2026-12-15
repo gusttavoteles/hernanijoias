@@ -453,7 +453,7 @@
     var bimg = arte.querySelector("img");
     bimg.onerror = function () { bimg.onerror = null; bimg.src = "img/banner/aliancas.svg"; arte.classList.remove("banner__art--foto"); };
     bimg.src = CONFIG.bannerNoivos;
-    bimg.alt = "Casal de noivos com joias Hernani Joias";
+    bimg.alt = "Mão com aliança e anel solitário em ouro";
   }
 
   /* ---------- link direto para um modelo ---------- */

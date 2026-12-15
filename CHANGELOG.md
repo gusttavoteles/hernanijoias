@@ -3,6 +3,13 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.1.0] · 2026-12-15
+
+### Alterado
+- **Banner de noivos**: a ilustração das duas alianças foi trocada pela foto enviada pela loja, de uma mão
+  com aliança e anel solitário (`img/banner/noivos.jpg`, recortada em 4:3 com foco na mão), configurada
+  em `bannerNoivos` (`data/produtos.js`). A ilustração continua como reserva caso a foto não carregue.
+
 ## [4.0.0] · 2026-12-15
 
 O catálogo passa a ser **somente de alianças**.
