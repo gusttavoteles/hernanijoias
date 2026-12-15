@@ -3,6 +3,15 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.12.0] · 2026-12-15
+
+### Adicionado
+- **13 modelos novos** com fotos de estúdio (fundo branco e preto, logo HJ), selo "Novidade", botão de pedido e
+  miniaturas WebP, encaixados na ordem por nitidez: Aliança Reta Polida, Aliança Reta com Friso Central, Aliança
+  Masculina com Frisos e os pares Abauladas com Frisos Laterais, com Friso e Fileira de Pedras, Largas Escovadas com
+  Pedras, com Friso Central e Pedra, com Coração Vazado e Pedras, Finas Gravadas com Pedras, com Pedras e Anel
+  Solitário, Retas Chanfradas, com Dois Frisos e Jateadas com Friso e Pedra.
+
 ## [4.11.0] · 2026-12-15
 
 ### Adicionado
