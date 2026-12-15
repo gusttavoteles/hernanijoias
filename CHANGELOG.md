@@ -3,6 +3,15 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.6.0] · 2026-12-15
+
+### Adicionado
+- **5 modelos novos do fornecedor** com fotos de estúdio (fundo branco e preto, logo HJ), selo "Novidade"
+  e botão de pedido: Par de Alianças Abauladas Clássicas, Par de Alianças com Friso e Meia Aliança
+  Cravejada, Par de Alianças Retas Largas Polidas, Aliança Reta com Anel Solitário de Seis Garras e
+  Aliança com Friso e Anel Solitário Cravejado.
+- A pedido da loja, o coração gravado na parte interna das peças (marca do fornecedor) foi apagado das fotos.
+
 ## [4.5.0] · 2026-12-15
 
 ### Adicionado
