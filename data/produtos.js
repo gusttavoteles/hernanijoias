@@ -45,6 +45,66 @@ window.HJ_CATEGORIAS = {
 
 window.HJ_PRODUTOS = [
   {
+    id: "trio-diamantado-solitario",
+    nome: "Trio Diamantado com Anel Solitário",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Par de alianças com cortes diamantados e anel solitário com pedras laterais. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/trio-diamantado-solitario/1-fundo-branco.jpg",
+      "img/produtos/trio-diamantado-solitario/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-jateadas-frisos-pedras",
+    nome: "Par de Alianças Jateadas com Frisos e Pedras",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças jateadas com frisos; a dela tem pedras em toda a volta. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-jateadas-frisos-pedras/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-jateadas-frisos-pedras/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-jateadas-largas-coracao",
+    nome: "Par de Alianças Largas Jateadas com Coração Vazado",
+    categoria: "texturizada",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças largas jateadas com friso polido e coração vazado. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-jateadas-largas-coracao/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-jateadas-largas-coracao/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-finas-tradicionais",
+    nome: "Par de Alianças Finas Tradicionais",
+    categoria: "lisa",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças finas, abauladas e polidas, com gravação interna. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-finas-tradicionais/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-finas-tradicionais/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "par-aliancas-largas-frisos-pedras",
     nome: "Par de Alianças Largas com Frisos e Pedras",
     categoria: "pedra",
@@ -698,6 +758,21 @@ window.HJ_PRODUTOS = [
     fotos: [
       "img/produtos/anel-diamantado-camadas/1-fundo-branco.jpg",
       "img/produtos/anel-diamantado-camadas/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "anel-diamantado-abaulado",
+    nome: "Anel Diamantado Abaulado",
+    categoria: "anel",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Anel abaulado com acabamento diamantado em toda a frente. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: false,
+    fotos: [
+      "img/produtos/anel-diamantado-abaulado/1-fundo-branco.jpg",
+      "img/produtos/anel-diamantado-abaulado/2-fundo-preto.jpg",
     ],
   },
 ];
