@@ -3,6 +3,15 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [2.1.0] · 2026-12-15
+
+### Adicionado
+- **Aliança Ranhurada** (`alianca-ranhurada`) no catálogo, coleção Noivos, com o selo "Novidade".
+- Fotos de estúdio do modelo em `img/produtos/alianca-ranhurada/`: `1-fundo-branco.jpg` e
+  `2-fundo-preto.jpg` (1600 × 2000 px). Feitas a partir de uma captura de tela do celular: barra do
+  iPhone e botão de fechar removidos, alianças recortadas do fundo, ampliadas 3×, com redução de ruído,
+  nitidez, correção de cor do ouro, sombra suave e reflexo; logo HJ dourada no topo e alianças embaixo.
+
 ## [2.0.0] · 2026-12-15
 
 Novo visual claro, com o layout de uma vitrine de joalheria online como referência

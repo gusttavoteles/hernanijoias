@@ -93,6 +93,21 @@ window.HJ_PRODUTOS = [
     fotos: [],
   },
   {
+    id: "alianca-ranhurada",
+    nome: "Aliança Ranhurada",
+    categoria: "alianca",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Par de alianças com frisos paralelos em toda a volta e interior polido. Vendida em par.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/alianca-ranhurada/1-fundo-branco.jpg",
+      "img/produtos/alianca-ranhurada/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "alianca-fosca-friso",
     nome: "Aliança Fosca com Friso",
     categoria: "alianca",
