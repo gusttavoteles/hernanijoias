@@ -96,7 +96,7 @@
 
   function montarMenu() {
     var ul = $("#menu-categorias");
-    var itens = [{ id: "noivos", nome: "Noivos", destaque: true }, { id: "todas", nome: "Todas as joias" }]
+    var itens = [{ id: "todas", nome: "Todas as alianças" }]
       .concat(categoriasUsadas.map(function (k) { return { id: k, nome: CATEGORIAS[k] }; }));
     itens.forEach(function (it) {
       var li = document.createElement("li");
@@ -176,7 +176,7 @@
     var cat = estado.categoria !== "todas" ? CATEGORIAS[estado.categoria] : "";
     if (estado.noivos) return cat ? cat + " · Noivos" : "Coleção Noivos";
     if (estado.novidades) return cat ? cat + " · Novidades" : "Novidades";
-    return cat || "Todas as joias";
+    return cat || "Todas as alianças";
   }
 
   /* ---------- grade ---------- */

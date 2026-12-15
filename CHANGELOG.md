@@ -3,6 +3,35 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.0.0] · 2026-12-15
+
+O catálogo passa a ser **somente de alianças**.
+
+### Removido
+- Os 10 modelos ilustrativos que não eram alianças: Anel Solitário Clássico, Anel Aparador Cravejado,
+  Anel Chevalier Liso, Colar Gota Delicado, Corrente Cartier, Brinco Gota Clássico, Argola Média Polida,
+  Pulseira Elos Portugueses, Pulseira Riviera e Pingente Coração.
+- Anel Chuveiro Cravejado e Anel Diamantado em Camadas (e as fotos deles em `img/produtos/`).
+- Atalhos "Para o grande dia" (Solitários, Brincos e Colares para noiva) e o item "Noivos" do menu,
+  já que todas as peças são alianças.
+
+### Alterado
+- As categorias viraram **estilos de aliança**: Lisas, Com frisos, Com pedras e Texturizadas, no menu,
+  nos filtros e nos novos atalhos "Escolha o estilo da aliança" (com fotos reais).
+- "Todas as joias" virou "Todas as alianças"; título, descrição da página, faixa do topo e texto do
+  banner falam só de alianças.
+- "Conjunto Anel Solitário e Alianças" passou a se chamar "Par de Alianças com Anel Solitário".
+
+### Adicionado
+- Fotos que ainda não estavam no site, tratadas no mesmo estilo de estúdio (fundo branco e preto, logo HJ):
+  - **Par de Alianças Diamantadas Quadriculadas** (novo, a partir de um dos vídeos enviados).
+  - **Par de Alianças Lapidadas Geométricas** (novo).
+  - **Aliança com Textura Piramidal e Anel Solitário** (novo).
+  - Foto extra no Par de Alianças com Dois Frisos, no Par de Alianças Chanfradas Polidas e, a partir do
+    outro vídeo, no Par de Alianças com Frisos Diagonais.
+- Continuam fora do site 5 imagens: 2 capturas de tela de outras lojas (Instagram e site de outra
+  joalheria) e 3 fotos de anéis com a marca Bvlgari, para não divulgar peças de terceiros como da Hernani Joias.
+
 ## [3.0.0] · 2026-12-15
 
 ### Adicionado

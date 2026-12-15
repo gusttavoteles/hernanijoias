@@ -1,6 +1,6 @@
 # Hernani Joias · Catálogo Online
 
-Catálogo online da **Hernani Joias** ([@hernanijoias](https://instagram.com/hernanijoias)), loja especializada em ouro.
+Catálogo online da **Hernani Joias** ([@hernanijoias](https://instagram.com/hernanijoias)), loja especializada em ouro. O catálogo mostra **somente alianças**.
 Site estático (HTML, CSS e JavaScript puros), sem dependências e pronto para publicar no **GitHub Pages**.
 
 ## O que o catálogo faz
@@ -9,12 +9,12 @@ Visual claro e minimalista de joalheria (fundo branco, tipografia serifada espa�
 com o layout de uma vitrine de e-commerce de joias como referência.
 
 - **Cabeçalho**: logo HJ no canto superior esquerdo, **HERNANI JOIAS** centralizado, ícones de busca,
-  favoritos e Instagram à direita, e menu de categorias logo abaixo.
-- **Banner de noivos** ("O seu para sempre começa com um sim") com botão que abre a coleção Noivos.
-- **Atalhos "Para o grande dia"**: Alianças, Solitários, Brincos e Colares para noiva.
-- **Grade de joias** responsiva: 2 colunas no celular e 3 no computador.
-- **Filtros** na lateral (no celular, numa gaveta pelo botão "Filtrar"): categoria, coleção Noivos,
-  Novidades e Meus favoritos. **Ordenação** por relevância, novidades, nome ou preço.
+  favoritos e Instagram à direita, e menu de estilos de aliança logo abaixo.
+- **Banner de noivos** ("O seu para sempre começa com um sim") com botão que leva às alianças.
+- **Atalhos "Escolha o estilo da aliança"**: Lisas, Com frisos, Com pedras e Texturizadas.
+- **Grade de alianças** responsiva: 2 colunas no celular e 3 no computador.
+- **Filtros** na lateral (no celular, numa gaveta pelo botão "Filtrar"): estilo, Novidades e
+  Meus favoritos. **Ordenação** por relevância, novidades, nome ou preço.
 - **Favoritos**: o coração em cada joia salva o modelo no navegador do cliente.
 - **Galeria por modelo**: ao tocar/clicar na foto, abre uma janela com **todas as fotos daquele modelo**,
   com setas, miniaturas, contador (ex.: 2 / 3), teclado (← → e Esc) e deslizar com o dedo no celular.
@@ -79,7 +79,7 @@ Copie um bloco `{ ... }` em `data/produtos.js`, cole logo abaixo e altere os cam
 |---|---|---|
 | `id` | `"anel-coracao"` | Único, sem espaços nem acentos |
 | `nome` | `"Anel Coração"` | Nome exibido |
-| `categoria` | `"anel"` | `anel`, `alianca`, `colar`, `brinco`, `pulseira` ou `pingente` |
+| `categoria` | `"friso"` | estilo: `lisa`, `friso`, `pedra` ou `texturizada` |
 | `material` | `"Ouro 18k"` | |
 | `peso` | `"2,4 g"` | Deixe `""` para não mostrar |
 | `preco` | `1890` ou `null` | `null` mostra "Sob consulta" |
