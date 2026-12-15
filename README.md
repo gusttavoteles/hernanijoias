@@ -19,8 +19,8 @@ com o layout de uma vitrine de e-commerce de joias como referência.
 - **Galeria por modelo**: ao tocar/clicar na foto, abre uma janela com **todas as fotos daquele modelo**,
   com setas, miniaturas, contador (ex.: 2 / 3), teclado (← → e Esc) e deslizar com o dedo no celular.
 - **Busca** pela lupa do topo, por nome, material ou descrição (ignora acentos).
-- **Botão "Tenho interesse"** em cada modelo: abre o WhatsApp com a mensagem pronta citando o modelo
-  ou, se o WhatsApp não estiver configurado, a conversa do Instagram.
+- **Botão "Fazer pedido"** em cada card e na galeria: abre o WhatsApp da loja com a mensagem pronta
+  citando o modelo (ou, se o WhatsApp não estiver configurado, a conversa do Instagram).
 - **Link direto para um modelo**: `index.html#modelo=<id>` já abre a galeria daquele modelo (bom para compartilhar).
 - **Imagens ilustrativas** marcadas como "Foto em breve" enquanto as fotos reais não forem adicionadas.
 - Acessibilidade: navegação por teclado, foco preso dentro da galeria, textos alternativos e respeito a
@@ -107,7 +107,8 @@ No topo de `data/produtos.js`, preencha o número com DDI + DDD, só números:
 whatsapp: "5511999998888",
 ```
 
-Com o número preenchido, o botão "Fale conosco" e o "Tenho interesse" passam a abrir o WhatsApp.
+O número atual é o da loja, +55 62 9153-9754 (`556291539754`). Com o número preenchido, o botão
+"Fale conosco" e os botões "Fazer pedido" abrem o WhatsApp.
 
 ## Ver no computador
 

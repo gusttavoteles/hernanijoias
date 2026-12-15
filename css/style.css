@@ -241,7 +241,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .card { position: relative; display: flex; flex-direction: column; height: 100%; animation: surgir .5s var(--ease) both; }
 .card__open { all: unset; cursor: pointer; display: flex; flex-direction: column; flex: 1; }
 .card__open:focus-visible { outline: 2px solid var(--ouro); outline-offset: 4px; }
-.card__media { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--off); }
+.card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--off); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease), opacity .4s; }
 .card__media .card__img2 { position: absolute; inset: 0; opacity: 0; }
 .card:hover .card__media img { transform: scale(1.04); }
@@ -340,3 +340,10 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Botão de pedido pelo WhatsApp */
+.btn--wa { background: #1F8F4E; color: #fff; gap: .5rem; }
+.btn--wa:hover { background: #18773F; transform: translateY(-1px); }
+.btn .ico-wa { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.card__pedido { margin-top: .8rem; }
+#lb-contato { gap: .5rem; }
