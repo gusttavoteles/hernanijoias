@@ -85,6 +85,17 @@
   function comFallback(img, prod) {
     img.onerror = function () { img.onerror = null; img.src = PLACEHOLDER[prod.categoria] || PLACEHOLDER_PADRAO; };
   }
+  // Miniatura leve (WebP, 640 px) criada por ferramentas/gerar-miniaturas.py.
+  // Se ela ainda não existir, usa a foto original e, por fim, a ilustração.
+  function miniatura(src) {
+    return /^img\/produtos\/.+\.(jpe?g|png)$/i.test(src) ? src.replace(/\.(jpe?g|png)$/i, ".card.webp") : src;
+  }
+  function comMiniatura(img, src, prod) {
+    var mini = miniatura(src);
+    if (mini === src) { comFallback(img, prod); img.src = src; return; }
+    img.onerror = function () { comFallback(img, prod); img.src = src; };
+    img.src = mini;
+  }
   function irParaCatalogo() {
     $("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -136,6 +147,10 @@
     $("#filtro-favoritos").addEventListener("change", function (e) { aplicar({ favoritos: e.target.checked }); });
     $("#limpar-filtros").addEventListener("click", limpar);
     $("#limpar-vazio").addEventListener("click", limpar);
+    // Enquanto nenhuma peça tiver preço, as opções de preço não fazem sentido
+    if (!PRODUTOS.some(function (p) { return typeof p.preco === "number"; })) {
+      $$('#ordenar option[value="menor"], #ordenar option[value="maior"]').forEach(function (o) { o.remove(); });
+    }
     $("#ordenar").addEventListener("change", function (e) { aplicar({ ordem: e.target.value }); });
 
     // gaveta de filtros no celular
@@ -226,15 +241,15 @@
     var img = document.createElement("img");
     img.loading = "lazy"; img.decoding = "async";
     img.alt = fotos[0].ilustrativa ? "Imagem ilustrativa de " + p.nome : p.nome;
-    comFallback(img, p);
-    img.src = fotos[0].src;
+    img.width = 640; img.height = 800;
+    comMiniatura(img, fotos[0].src, p);
     media.appendChild(img);
     // segunda foto aparece ao passar o mouse (só quando há fotos reais)
     if (!fotos[0].ilustrativa && fotos[1]) {
       var img2 = document.createElement("img");
-      img2.className = "card__img2"; img2.loading = "lazy"; img2.alt = "";
-      comFallback(img2, p);
-      img2.src = fotos[1].src;
+      img2.className = "card__img2"; img2.loading = "lazy"; img2.decoding = "async"; img2.alt = "";
+      img2.width = 640; img2.height = 800;
+      comMiniatura(img2, fotos[1].src, p);
       media.appendChild(img2);
     }
     if (p.selos && p.selos.length) {
@@ -330,12 +345,10 @@
       var t = document.createElement("button");
       t.type = "button";
       t.className = "thumb";
-      t.setAttribute("role", "tab");
       t.setAttribute("aria-label", "Foto " + (i + 1) + " de " + lb.fotos.length);
       var ti = document.createElement("img");
       ti.alt = "";
-      comFallback(ti, prod);
-      ti.src = f.src;
+      comMiniatura(ti, f.src, prod);
       t.appendChild(ti);
       t.addEventListener("click", function () { mostrar(i); });
       lb.thumbs.appendChild(t);
@@ -363,7 +376,7 @@
     lb.badge.hidden = !f.ilustrativa;
     lb.counter.textContent = (lb.idx + 1) + " / " + n;
     $$(".thumb", lb.thumbs).forEach(function (t, j) {
-      t.setAttribute("aria-selected", String(j === lb.idx));
+      t.setAttribute("aria-current", String(j === lb.idx));
       if (j === lb.idx && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "center" });
     });
   }
