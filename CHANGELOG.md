@@ -3,6 +3,13 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.13.1] · 2026-12-15
+
+### Alterado
+- **Cards repetidos separados**: nos 5 pares de fotos repetidas, o card original fica no topo do catálogo e a
+  cópia vai para o final, em vez de aparecerem lado a lado. A lista dos pares fica em
+  `ferramentas/ordem-repetidos.json` e vale também para os próximos lotes.
+
 ## [4.13.0] · 2026-12-15
 
 ### Adicionado
