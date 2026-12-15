@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hernani Joias · Catálogo de Joias em Ouro</title>
+  <meta name="description" content="Catálogo online da Hernani Joias: anéis, alianças, colares, brincos, pulseiras e pingentes em ouro 18k.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta property="og:title" content="Hernani Joias · Catálogo">
+  <meta property="og:description" content="Joias em ouro 18k. Conheça nossos modelos.">
+  <meta property="og:image" content="img/logo/og-image.png">
+  <link rel="icon" type="image/png" href="img/logo/favicon.png">
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Pular para o catálogo</a>
+
+  <!-- ===== Cabeçalho ===== -->
+  <header class="topbar" id="topo">
+    <div class="topbar__inner">
+      <a class="brand" href="#topo" aria-label="Hernani Joias, início">
+        <img src="img/logo/hj-logo.png" alt="" width="44" height="44">
+        <span class="brand__name">Hernani <em>Joias</em></span>
+      </a>
+      <nav class="topbar__nav" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#sobre">A loja</a>
+        <a class="btn btn--ghost btn--sm" data-contato href="https://instagram.com/hernanijoias" target="_blank" rel="noopener">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Destaque ===== -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero__inner">
+      <img class="hero__logo" src="img/logo/hj-logo.png" alt="Monograma HJ da Hernani Joias" width="200" height="200">
+      <p class="eyebrow">Joias em ouro 18k</p>
+      <h1 id="hero-titulo">Brilho que atravessa gerações</h1>
+      <p class="hero__lead">Anéis, alianças, colares e muito mais, escolhidos com cuidado para cada momento especial.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn--ghost" href="https://instagram.com/hernanijoias" target="_blank" rel="noopener">@hernanijoias</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Catálogo ===== -->
+  <main id="catalogo" class="catalog" tabindex="-1">
+    <div class="catalog__head">
+      <div>
+        <p class="eyebrow">Coleção</p>
+        <h2>Nosso catálogo</h2>
+      </div>
+      <label class="search">
+        <span class="sr-only">Buscar joia</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar modelo…" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="chips" id="filtros" role="toolbar" aria-label="Filtrar por categoria"></div>
+
+    <p class="catalog__count" id="contagem" aria-live="polite"></p>
+    <ul class="grid" id="grade"></ul>
+    <p class="empty" id="vazio" hidden>Nenhum modelo encontrado. Tente outra busca ou categoria.</p>
+  </main>
+
+  <!-- ===== Sobre ===== -->
+  <section class="about" id="sobre" aria-labelledby="sobre-titulo">
+    <div class="about__inner">
+      <h2 id="sobre-titulo">Hernani Joias</h2>
+      <p>Especialistas em ouro. Cada peça do catálogo pode ser vista de perto: toque na foto para abrir a galeria do modelo e fale com a gente para saber valores, tamanhos e disponibilidade.</p>
+      <ul class="perks">
+        <li><strong>Ouro 18k</strong><span>Peças com garantia de procedência</span></li>
+        <li><strong>Atendimento</strong><span>Tire dúvidas direto com a loja</span></li>
+        <li><strong>Presente</strong><span>Embalagem especial para presentear</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="img/logo/hj-logo.png" alt="" width="56" height="56">
+    <p>Hernani Joias · <a href="https://instagram.com/hernanijoias" target="_blank" rel="noopener">@hernanijoias</a></p>
+    <p class="footer__note">Imagens marcadas como "Foto em breve" são ilustrativas.</p>
+  </footer>
+
+  <!-- ===== Galeria (lightbox) ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-nome" hidden>
+    <div class="lightbox__backdrop" data-fechar></div>
+    <div class="lightbox__panel">
+      <button class="lightbox__close" type="button" data-fechar aria-label="Fechar galeria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <div class="lightbox__media">
+        <div class="stage" id="lb-stage">
+          <img id="lb-img" alt="">
+          <span class="stage__badge" id="lb-badge" hidden>Imagem ilustrativa</span>
+          <button class="stage__nav stage__nav--prev" type="button" id="lb-prev" aria-label="Foto anterior">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="stage__nav stage__nav--next" type="button" id="lb-next" aria-label="Próxima foto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <span class="stage__counter" id="lb-counter"></span>
+        </div>
+        <div class="thumbs" id="lb-thumbs" role="tablist" aria-label="Fotos do modelo"></div>
+      </div>
+
+      <div class="lightbox__info">
+        <p class="eyebrow" id="lb-cat"></p>
+        <h3 id="lb-nome"></h3>
+        <p class="lightbox__material" id="lb-material"></p>
+        <p class="lightbox__price" id="lb-preco"></p>
+        <p class="lightbox__desc" id="lb-desc"></p>
+        <a class="btn btn--gold btn--block" id="lb-contato" target="_blank" rel="noopener">Tenho interesse</a>
+        <p class="lightbox__hint">Use as setas ou deslize para ver todas as fotos.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/produtos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
