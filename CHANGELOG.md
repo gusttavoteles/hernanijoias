@@ -3,6 +3,13 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.13.0] · 2026-12-15
+
+### Adicionado
+- **3 modelos novos** com fotos de estúdio (fundo branco e preto, logo HJ), selo "Novidade", botão de pedido e
+  miniaturas WebP, encaixados na ordem por nitidez: pares Retas Finas Chanfradas, Largas Jateadas com Pedras e
+  Abauladas com Ponto de Luz.
+
 ## [4.12.0] · 2026-12-15
 
 ### Adicionado
