@@ -52,6 +52,8 @@ img/banner/             Ilustração do banner de noivos (e a foto, quando houve
 img/placeholders/       Imagens ilustrativas por categoria
 img/produtos/           Coloque aqui as fotos reais (uma pasta por modelo)
 .nojekyll               Faz o GitHub Pages servir os arquivos como estão
+docs/VERSOES.md         Versões salvas do site e como voltar a elas
+.claude/skills/         Skill de UI/UX usada pelo Claude (não faz parte do site)
 ```
 
 ## Como adicionar ou trocar as fotos de um modelo
@@ -122,6 +124,20 @@ Basta abrir o `index.html` no navegador (funciona com duplo clique, sem servidor
 
 > Em repositórios privados, o GitHub Pages exige um plano pago. Com o repositório público ele é gratuito.
 
+## Skill de UI/UX para o Claude
+
+A pasta `.claude/skills/ui-ux-pro-max/` traz a skill **UI/UX Pro Max**
+([nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), licença MIT).
+Quando o Claude trabalha neste repositório, ele carrega a skill sozinho em tarefas de visual, layout,
+tipografia, cores, acessibilidade e experiência de uso, e consulta a base de estilos, paletas e boas práticas
+que vem com ela (scripts em Python 3, sem dependências). A skill não é usada pelo site e não muda nada para
+quem visita o catálogo. A origem e a licença estão em `ORIGEM.md` e `LICENSE`, dentro da própria pasta.
+
 ## Histórico de mudanças
 
 Veja o [CHANGELOG.md](CHANGELOG.md).
+
+## Versões salvas
+
+O estado do site antes da skill de UI/UX (catálogo 4.6.0) fica guardado no commit `340d63c` da `main`.
+O que ela contém e como voltar a ela está em [docs/VERSOES.md](docs/VERSOES.md).

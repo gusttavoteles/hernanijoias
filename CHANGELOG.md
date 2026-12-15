@@ -3,6 +3,16 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Ferramentas] · 2026-12-15
+
+### Adicionado
+- **Skill UI/UX Pro Max** em `.claude/skills/ui-ux-pro-max/`, copiada sem alterações do projeto
+  [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (licença MIT,
+  mantida em `LICENSE` na pasta). O Claude passa a usá-la sozinho nas próximas mudanças de visual do site.
+  O site em si não mudou.
+- **Versão salva do catálogo:** o commit `340d63c` guarda o site como estava antes da skill
+  (catálogo 4.6.0, 53 peças). O que ela tem e como voltar a ela está em [docs/VERSOES.md](docs/VERSOES.md).
+
 ## [4.6.0] · 2026-12-15
 
 ### Adicionado
