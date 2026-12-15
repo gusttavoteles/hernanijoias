@@ -45,6 +45,21 @@ window.HJ_CATEGORIAS = {
 
 window.HJ_PRODUTOS = [
   {
+    id: "par-aliancas-frisos-fileira-pedras-estojo",
+    nome: "Par de Alianças com Frisos e Fileira de Pedras",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "A dele com frisos polidos; a dela com fileira de pedras entre frisos. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-frisos-fileira-pedras-estojo/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-frisos-fileira-pedras-estojo/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "par-aliancas-friso-pedra-quadrada",
     nome: "Par de Alianças com Friso e Pedra Quadrada",
     categoria: "pedra",
@@ -72,6 +87,21 @@ window.HJ_PRODUTOS = [
     fotos: [
       "img/produtos/par-aliancas-abauladas-rose/1-fundo-branco.jpg",
       "img/produtos/par-aliancas-abauladas-rose/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-jateadas-tres-frisos",
+    nome: "Par de Alianças Jateadas com Três Frisos",
+    categoria: "texturizada",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Faixas jateadas entre frisos polidos, com bordas chanfradas. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-jateadas-tres-frisos/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-jateadas-tres-frisos/2-fundo-preto.jpg",
     ],
   },
   {
@@ -197,6 +227,21 @@ window.HJ_PRODUTOS = [
     ],
   },
   {
+    id: "par-aliancas-retas-duas-pedras",
+    nome: "Par de Alianças Retas com Duas Pedras",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças retas e polidas; a dela com duas pedras. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-retas-duas-pedras/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-retas-duas-pedras/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "par-aliancas-classicas-finas-entrelacadas",
     nome: "Par de Alianças Clássicas Finas",
     categoria: "lisa",
@@ -239,6 +284,21 @@ window.HJ_PRODUTOS = [
     fotos: [
       "img/produtos/par-aliancas-frisos-pedras-laterais-ii/1-fundo-branco.jpg",
       "img/produtos/par-aliancas-frisos-pedras-laterais-ii/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "alianca-friso-ouro-branco",
+    nome: "Aliança Chanfrada com Friso em Ouro Branco",
+    categoria: "friso",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Aliança polida com bordas chanfradas e friso central em ouro branco. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/alianca-friso-ouro-branco/1-fundo-branco.jpg",
+      "img/produtos/alianca-friso-ouro-branco/2-fundo-preto.jpg",
     ],
   },
   {
@@ -288,6 +348,21 @@ window.HJ_PRODUTOS = [
       "img/produtos/par-aliancas-dois-frisos/2-fundo-preto.jpg",
       "img/produtos/par-aliancas-dois-frisos/3-fundo-branco.jpg",
       "img/produtos/par-aliancas-dois-frisos/4-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-jateadas-cortes-x",
+    nome: "Par de Alianças Jateadas com Cortes em X",
+    categoria: "texturizada",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Acabamento jateado com cortes diamantados em X. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-jateadas-cortes-x/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-jateadas-cortes-x/2-fundo-preto.jpg",
     ],
   },
   {
@@ -511,6 +586,21 @@ window.HJ_PRODUTOS = [
     ],
   },
   {
+    id: "par-aliancas-bicolor-pedras",
+    nome: "Par de Alianças Bicolor com Pedras",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças polidas com borda em ouro branco; a dela com fileira de pedras na borda. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-bicolor-pedras/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-bicolor-pedras/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "par-aliancas-piramidais-diagonal",
     nome: "Par de Alianças Piramidais com Corte Diagonal",
     categoria: "texturizada",
@@ -573,6 +663,36 @@ window.HJ_PRODUTOS = [
     ],
   },
   {
+    id: "par-aliancas-diamantadas-friso-duplo",
+    nome: "Par de Alianças Diamantadas com Friso Duplo",
+    categoria: "texturizada",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças finas com cortes diamantados entre dois frisos. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-diamantadas-friso-duplo/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-diamantadas-friso-duplo/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-abauladas-friso-central",
+    nome: "Par de Alianças Abauladas com Friso Central",
+    categoria: "friso",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças abauladas e polidas com friso central. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-abauladas-friso-central/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-abauladas-friso-central/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "par-aliancas-frisos-diagonais",
     nome: "Par de Alianças com Frisos Diagonais",
     categoria: "friso",
@@ -619,6 +739,21 @@ window.HJ_PRODUTOS = [
     fotos: [
       "img/produtos/par-aliancas-retas-fileira-pedras/1-fundo-branco.jpg",
       "img/produtos/par-aliancas-retas-fileira-pedras/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-largas-faixas-jateadas",
+    nome: "Par de Alianças Largas com Faixas Jateadas",
+    categoria: "texturizada",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças largas com duas faixas jateadas entre frisos polidos. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-largas-faixas-jateadas/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-largas-faixas-jateadas/2-fundo-preto.jpg",
     ],
   },
   {
@@ -972,6 +1107,21 @@ window.HJ_PRODUTOS = [
       "img/produtos/anel-chuveiro-cravejado/4-fundo-preto.jpg",
       "img/produtos/anel-chuveiro-cravejado/1-fundo-branco.jpg",
       "img/produtos/anel-chuveiro-cravejado/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-matelasse-diamantadas",
+    nome: "Par de Alianças Matelassê Diamantadas",
+    categoria: "texturizada",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Textura em losangos (matelassê) com cortes diamantados. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-matelasse-diamantadas/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-matelasse-diamantadas/2-fundo-preto.jpg",
     ],
   },
   {
