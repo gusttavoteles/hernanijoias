@@ -3,6 +3,20 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.3.0] · 2026-12-15
+
+### Adicionado
+- Os anéis voltaram ao catálogo, a pedido da loja: **Anel Chuveiro Cravejado** (2 fotos) e **Anel Diamantado
+  em Camadas**, com as mesmas fotos de estúdio de antes e botão "Fazer pedido".
+- Categoria **Anéis** no menu e nos filtros, ao lado dos estilos de aliança.
+
+### Alterado
+- "Todas as alianças" passou a "Todas as peças", já que o catálogo voltou a ter anéis.
+
+### Conferido
+- As 31 fotos do envio de 15/12 (WhatsApp 08.54) são cópias exatas das fotos de 11/12: nenhuma foto nova.
+  Continuam fora as 3 com a marca Bvlgari e as 2 capturas de tela de outras lojas.
+
 ## [4.2.0] · 2026-12-15
 
 ### Adicionado
