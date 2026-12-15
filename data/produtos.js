@@ -45,6 +45,21 @@ window.HJ_CATEGORIAS = {
 
 window.HJ_PRODUTOS = [
   {
+    id: "par-aliancas-retas-finas",
+    nome: "Par de Alianças Retas Finas",
+    categoria: "lisa",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças retas, finas e totalmente polidas, de perfil reto. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-retas-finas/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-retas-finas/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "trio-diamantado-solitario",
     nome: "Trio Diamantado com Anel Solitário",
     categoria: "pedra",
