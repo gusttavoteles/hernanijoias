@@ -1,6 +1,6 @@
 # Hernani Joias · Catálogo Online
 
-Catálogo online da **Hernani Joias** ([@hernanijoias](https://instagram.com/hernanijoias)), loja especializada em ouro. O catálogo mostra **somente alianças**.
+Catálogo online da **Hernani Joias** ([@hernanijoias](https://instagram.com/hernanijoias)), loja especializada em ouro. O catálogo mostra **alianças** (por estilo) e alguns **anéis**.
 Site estático (HTML, CSS e JavaScript puros), sem dependências e pronto para publicar no **GitHub Pages**.
 
 ## O que o catálogo faz
@@ -79,7 +79,7 @@ Copie um bloco `{ ... }` em `data/produtos.js`, cole logo abaixo e altere os cam
 |---|---|---|
 | `id` | `"anel-coracao"` | Único, sem espaços nem acentos |
 | `nome` | `"Anel Coração"` | Nome exibido |
-| `categoria` | `"friso"` | estilo: `lisa`, `friso`, `pedra` ou `texturizada` |
+| `categoria` | `"friso"` | estilo: `lisa`, `friso`, `pedra`, `texturizada` ou `anel` |
 | `material` | `"Ouro 18k"` | |
 | `peso` | `"2,4 g"` | Deixe `""` para não mostrar |
 | `preco` | `1890` ou `null` | `null` mostra "Sob consulta" |

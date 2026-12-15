@@ -14,7 +14,7 @@
    CAMPOS DE CADA MODELO
    id          identificador único, sem espaços nem acentos
    nome        nome exibido no catálogo
-   categoria   lisa | friso | pedra | texturizada  (estilo da aliança)
+   categoria   lisa | friso | pedra | texturizada (estilo da aliança) | anel
    material    ex.: "Ouro 18k", "Ouro 18k com zircônia"
    peso        opcional, ex.: "3,2 g"  (deixe "" para esconder)
    preco       número (ex.: 1890) ou null para "Sob consulta"
@@ -40,6 +40,7 @@ window.HJ_CATEGORIAS = {
   friso: "Com frisos",
   pedra: "Com pedras",
   texturizada: "Texturizadas",
+  anel: "Anéis",
 };
 
 window.HJ_PRODUTOS = [
@@ -665,6 +666,38 @@ window.HJ_PRODUTOS = [
     fotos: [
       "img/produtos/conjunto-solitario-aliancas/1-fundo-branco.jpg",
       "img/produtos/conjunto-solitario-aliancas/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "anel-chuveiro-cravejado",
+    nome: "Anel Chuveiro Cravejado",
+    categoria: "anel",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Anel chuveiro com pedras em formato de flor e aro largo. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: [],
+    noivos: false,
+    fotos: [
+      "img/produtos/anel-chuveiro-cravejado/1-fundo-branco.jpg",
+      "img/produtos/anel-chuveiro-cravejado/2-fundo-preto.jpg",
+      "img/produtos/anel-chuveiro-cravejado/3-fundo-branco.jpg",
+      "img/produtos/anel-chuveiro-cravejado/4-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "anel-diamantado-camadas",
+    nome: "Anel Diamantado em Camadas",
+    categoria: "anel",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Anel largo em camadas com acabamento diamantado. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: [],
+    noivos: false,
+    fotos: [
+      "img/produtos/anel-diamantado-camadas/1-fundo-branco.jpg",
+      "img/produtos/anel-diamantado-camadas/2-fundo-preto.jpg",
     ],
   },
 ];
