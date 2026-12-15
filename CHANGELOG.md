@@ -3,6 +3,20 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.10.0] · 2026-12-15
+
+### Adicionado
+- **12 modelos novos** com fotos de estúdio (fundo branco e preto, logo HJ), selo "Novidade", botão de pedido e
+  miniaturas WebP: Par de Alianças Polidas com Curva de Pedras, Finas com Friso Lateral, Chanfradas Largas II,
+  com Friso e Pedra Quadrada, com Frisos e Pedras Laterais II, Abauladas Polidas, Clássicas Finas, Jateadas
+  Chanfradas, Finas com Cortes Diagonais, Retas Polidas II e Polidas e Jateadas com Friso; e a Aliança Fina com
+  Pedras em Canaleta. Duas são fotos novas de modelos que já estavam no site; a loja pediu para entrarem como
+  cards próprios.
+- Os modelos novos entraram na posição de nitidez correspondente (ordem padrão por nitidez, versão 4.9.0).
+
+### Não incluído
+- Par de alianças chanfradas com "REISMAN" gravado por dentro (marca de outra joalheria).
+
 ## [4.9.0] · 2026-12-15
 
 ### Alterado
