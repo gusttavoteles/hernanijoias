@@ -74,9 +74,10 @@
     for (var i = 0; i < QTD_ILUSTRATIVAS; i++) lista.push({ src: ph, ilustrativa: true });
     return lista;
   }
+  var ICONE_WA = '<svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>';
   function linkContato(prod) {
-    var msg = "Olá! Vi no catálogo da " + (CONFIG.loja || "loja") + " e tenho interesse no modelo: " +
-      prod.nome + " (" + prod.id + ").";
+    var msg = "Olá! Vi no catálogo da " + (CONFIG.loja || "loja") + " e gostaria de fazer um pedido: " +
+      prod.nome + " (" + prod.id + "). Pode me informar a disponibilidade?";
     if (CONFIG.whatsapp) return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
     return "https://ig.me/m/" + (CONFIG.instagram || "hernanijoias");
   }
@@ -249,7 +250,7 @@
 
     var body = document.createElement("div");
     body.className = "card__body";
-    [["card__name", p.nome], ["card__mat", p.material], ["card__price", formatarPreco(p.preco)]].forEach(function (par) {
+    [["card__name", p.nome], ["card__mat", p.material + " · Sob medida"], ["card__price", formatarPreco(p.preco)]].forEach(function (par) {
       var el = document.createElement("span");
       el.className = par[0];
       el.textContent = par[1];
@@ -269,7 +270,16 @@
     marcarFav(fav, p.id);
     fav.addEventListener("click", function () { alternarFavorito(p.id); });
 
+    // Botão de pedido: abre o WhatsApp da loja com o nome do modelo
+    var pedido = document.createElement("a");
+    pedido.className = "btn btn--wa btn--sm btn--block card__pedido";
+    pedido.href = linkContato(p);
+    pedido.target = "_blank"; pedido.rel = "noopener";
+    pedido.setAttribute("aria-label", "Fazer pedido de " + p.nome + " pelo WhatsApp");
+    pedido.innerHTML = ICONE_WA + "<span>Fazer pedido</span>";
+
     card.appendChild(abrirBtn);
+    card.appendChild(pedido);
     card.appendChild(fav);
     li.appendChild(card);
     return li;
@@ -312,7 +322,7 @@
     $("#lb-preco").textContent = formatarPreco(prod.preco);
     $("#lb-desc").textContent = prod.descricao || "";
     $("#lb-contato").href = linkContato(prod);
-    $("#lb-contato").textContent = CONFIG.whatsapp ? "Tenho interesse · WhatsApp" : "Tenho interesse · Instagram";
+    $("#lb-contato").innerHTML = CONFIG.whatsapp ? ICONE_WA + "<span>Fazer pedido no WhatsApp</span>" : "Tenho interesse · Instagram";
     marcarFavLightbox();
 
     lb.thumbs.innerHTML = "";

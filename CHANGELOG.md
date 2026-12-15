@@ -3,6 +3,43 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [3.0.0] · 2026-12-15
+
+### Adicionado
+- **25 modelos novos com fotos de estúdio**, feitos a partir das fotos enviadas pela loja (WhatsApp, 11/12/2026):
+  23 pares de alianças (tradicionais, retas, chanfradas, com friso, com pedra, jateadas, facetadas,
+  diamantadas, com coração vazado e outras), o Conjunto Anel Solitário e Alianças, o Anel Chuveiro
+  Cravejado e o Anel Diamantado em Camadas. Cada foto tem duas versões, fundo branco e fundo preto,
+  com a logo HJ no topo (`img/produtos/<id>/N-fundo-branco.jpg` e `N-fundo-preto.jpg`, 1600 × 2000 px).
+- Tratamento das fotos: barra do celular removida, peça recortada do fundo, ampliação, redução de ruído,
+  nitidez, correção de cor do ouro, sombra suave e reflexo. Fotos com a joia na mão ou dentro de estojo
+  foram mantidas com o cenário original, tratadas e emolduradas no mesmo layout.
+- **Botão "Fazer pedido" (WhatsApp) em todos os cards**, com mensagem pronta citando o modelo e pedindo
+  a disponibilidade. O botão da galeria virou "Fazer pedido no WhatsApp", em verde.
+- Número de WhatsApp da loja configurado: +55 62 9153-9754 (`556291539754`).
+- Todas as descrições terminam com "Peças feitas sob medida. Confira a disponibilidade no WhatsApp." e os
+  cards mostram "Ouro 18k · Sob medida".
+
+### Alterado
+- Fotos dos cards no formato 4:5 (antes quadradas), para mostrar a logo e a peça inteiras.
+- Os modelos ilustrativos "Aliança Tradicional 5 mm" e "Aliança Fosca com Friso" foram substituídos
+  pelos modelos reais equivalentes (Par de Alianças Tradicionais Abauladas e Par de Alianças Foscas com
+  Friso e Pedra). A Aliança Ranhurada passou para o topo da lista.
+
+### Não incluído
+- 3 fotos repetidas, 2 quadros de vídeo iguais a fotos já usadas e os 2 vídeos.
+- 5 capturas de tela de Instagram, sites e anúncios de outras lojas, e 2 fotos de anéis com a marca
+  Bvlgari gravada, para não divulgar como da Hernani Joias peças e fotos de terceiros.
+
+## [2.1.0] · 2026-12-15
+
+### Adicionado
+- **Aliança Ranhurada** (`alianca-ranhurada`) no catálogo, coleção Noivos, com o selo "Novidade".
+- Fotos de estúdio do modelo em `img/produtos/alianca-ranhurada/`: `1-fundo-branco.jpg` e
+  `2-fundo-preto.jpg` (1600 × 2000 px). Feitas a partir de uma captura de tela do celular: barra do
+  iPhone e botão de fechar removidos, alianças recortadas do fundo, ampliadas 3×, com redução de ruído,
+  nitidez, correção de cor do ouro, sombra suave e reflexo; logo HJ dourada no topo e alianças embaixo.
+
 ## [2.0.0] · 2026-12-15
 
 Novo visual claro, com o layout de uma vitrine de joalheria online como referência
