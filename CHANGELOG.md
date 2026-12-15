@@ -3,6 +3,14 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.11.0] · 2026-12-15
+
+### Adicionado
+- **10 modelos novos** com fotos de estúdio (fundo branco e preto, logo HJ), selo "Novidade", botão de pedido e
+  miniaturas WebP, encaixados na ordem por nitidez: Aliança Chanfrada com Friso em Ouro Branco e os pares Jateadas
+  com Três Frisos, com Frisos e Fileira de Pedras, Jateadas com Cortes em X, Largas com Faixas Jateadas, Retas com
+  Duas Pedras, Diamantadas com Friso Duplo, Abauladas com Friso Central, Matelassê Diamantadas e Bicolor com Pedras.
+
 ## [4.10.0] · 2026-12-15
 
 ### Adicionado
