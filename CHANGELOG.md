@@ -3,6 +3,13 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.5.0] · 2026-12-15
+
+### Adicionado
+- **Par de Alianças Retas Finas** (estilo Lisas), com fotos de estúdio em fundo branco e preto e logo HJ.
+  A pedido da loja, o coração gravado na parte interna das alianças foi apagado da foto. A foto original é
+  pequena (261 × 261 px), então a versão ampliada fica um pouco mais suave que as demais.
+
 ## [4.4.0] · 2026-12-15
 
 ### Adicionado
