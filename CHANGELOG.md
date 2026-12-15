@@ -3,6 +3,22 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.8.0] · 2026-12-15
+
+### Adicionado
+- **10 modelos novos** com fotos de estúdio (fundo branco e preto, logo HJ), selo "Novidade", botão de pedido
+  e miniaturas WebP (`ferramentas/gerar-miniaturas.py`): Par de Alianças Chanfradas Escovadas, Jateadas com
+  Bordas Chanfradas, Trançadas Cravejadas (3 fotos), Piramidais com Corte Diagonal, Diamantadas e Jateadas,
+  com Espinha Diamantada, com Zigue-Zague Diamantado e com Estrelas Diamantadas; Aliança Jateada com Trança
+  Central e Aliança com Friso Trançado. Fotos na mão ou no estojo mantiveram o cenário, tratado e emoldurado.
+
+### Não incluído (envio de 15/12, 14h03)
+- 9 fotos já publicadas antes (repetidas).
+- Marcas de outras joalherias: anel com "Cartier" gravado e anel no modelo Bvlgari com as letras gravadas
+  (mais a cópia da foto Bvlgari já recusada antes).
+- Prints de outras lojas: foto com a marca d'água "PYTER", print de Reels ("Mozãooo, corre aqui!") e print
+  de catálogo "7/10".
+
 ## [4.7.0] · 2026-12-15
 
 Revisão de UI/UX feita com a skill UI/UX Pro Max. A identidade (branco + dourado, logo, título central,
