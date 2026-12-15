@@ -3,6 +3,33 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.7.0] · 2026-12-15
+
+Revisão de UI/UX feita com a skill UI/UX Pro Max. A identidade (branco + dourado, logo, título central,
+banner de noivos e botão do WhatsApp) não mudou.
+
+### Melhorado
+- **Site bem mais leve no celular:** os cards agora usam miniaturas WebP de 640 px em vez da foto grande
+  (1600 × 2000). Ao abrir o site no celular, as imagens baixadas caíram de cerca de 5,6 MB para 0,7 MB.
+  A galeria continua mostrando a foto original em alta. As miniaturas são criadas por
+  `ferramentas/gerar-miniaturas.py` (veja o README). A logo do cabeçalho e do rodapé também ganhou
+  uma versão leve (109 KB → 7 KB).
+- **Textos mais legíveis:** o cinza de apoio (contagem, trilha, filtros) passou de `#9A9387` para `#736C61`,
+  e "Ouro 18k · Sob medida" nos cards ficou um pouco maior e mais escuro. Todos passam o contraste mínimo de 4,5:1.
+- **Botões maiores para o dedo:** "Fazer pedido", "Filtrar", "Ordenar", favoritos e ícones do topo com 44 px.
+- **Verde do WhatsApp** um tom mais escuro (`#1A7F45`), para o texto branco ler melhor.
+- **Selos maiores:** "Novidade", "Ver fotos" e "Imagem ilustrativa" saíram de ~9 px para ~11 px.
+- **Teclado:** o contorno de foco usa o dourado escuro, que agora aparece bem sobre o branco.
+  Bordas das caixas de filtro e do campo de ordenar também ficaram mais visíveis.
+
+### Alterado
+- As opções "Menor preço" e "Maior preço" ficam escondidas enquanto nenhuma peça tiver preço
+  (hoje todas estão "Sob consulta"). Elas voltam sozinhas quando houver preços em `data/produtos.js`.
+
+### Corrigido
+- Miniaturas da galeria anunciadas corretamente para leitores de tela.
+- Removido um estilo solto no filtro escondido de "Noivos".
+
 ## [Ferramentas] · 2026-12-15
 
 ### Adicionado

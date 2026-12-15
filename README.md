@@ -34,11 +34,14 @@ com o layout de uma vitrine de e-commerce de joias como referência.
 | Off-white | `#F8F6F2` | Fundo das fotos, galeria e diferenciais |
 | Champanhe | `#EFE8DC` | Banner de noivos e linhas |
 | Grafite / preto | `#1C1B19` / `#141414` | Textos, botões e faixa superior |
-| Dourado (da logo HJ) | `#D9A021` e `#9C6A0E` (texto) | Destaques, selos, favoritos, menu ativo |
+| Dourado (da logo HJ) | `#D9A021` e `#9C6A0E` (texto) | Destaques, selos, favoritos, menu ativo, contorno de foco |
+| Cinzas de texto | `#6B655B` e `#736C61` | Textos de apoio (contraste mínimo 4,5:1) |
+| Verde WhatsApp | `#1A7F45` | Botão "Fazer pedido" |
 
 Tipografia: **Cormorant Garamond** (títulos, elegante e serifada) + **Inter** (textos, leitura fácil).
 A logo (monograma HJ dourado) está em `img/logo/`. No site é usada a versão com fundo transparente
-(`hj-logo-transparente.png`), feita a partir da logo original para combinar com o fundo branco.
+(`hj-logo-transparente.png`), feita a partir da logo original para combinar com o fundo branco. No cabeçalho
+e no rodapé vai uma cópia leve dela, `hj-logo-144.webp`.
 
 ## Estrutura de pastas
 
@@ -51,6 +54,7 @@ img/logo/               Logo HJ, favicon e ícones
 img/banner/             Ilustração do banner de noivos (e a foto, quando houver)
 img/placeholders/       Imagens ilustrativas por categoria
 img/produtos/           Coloque aqui as fotos reais (uma pasta por modelo)
+ferramentas/            gerar-miniaturas.py (cria as fotos leves dos cards)
 .nojekyll               Faz o GitHub Pages servir os arquivos como estão
 docs/VERSOES.md         Versões salvas do site e como voltar a elas
 .claude/skills/         Skill de UI/UX usada pelo Claude (não faz parte do site)
@@ -72,6 +76,16 @@ fotos: [
 ```
 
 Se um caminho estiver errado, o site mostra a imagem ilustrativa em vez de uma imagem quebrada.
+
+4. Gere as **miniaturas leves** dos cards (WebP de 640 px, cerca de 20 KB cada):
+
+```bash
+python3 ferramentas/gerar-miniaturas.py
+```
+
+Ele cria `1.card.webp` ao lado de `1.jpg` e só faz as que faltam. Os cards usam a miniatura e a galeria
+usa a foto original. Se esquecer este passo, o site continua funcionando com a foto original, só fica
+mais pesado no celular.
 
 ## Como adicionar um novo modelo
 
