@@ -20,6 +20,7 @@
    preco       número (ex.: 1890) ou null para "Sob consulta"
    descricao   texto curto exibido na galeria
    selos       opcional: ["Novidade"], ["Mais vendido"] etc.
+   noivos      true para aparecer na coleção "Noivos" (banner)
    fotos       lista de caminhos das fotos (ver acima)
    ============================================================= */
 
@@ -29,6 +30,9 @@ window.HJ_CONFIG = {
   // WhatsApp com DDI + DDD, só números. Ex.: "5511999998888".
   // Deixe "" para que o botão "Tenho interesse" abra o Instagram.
   whatsapp: "",
+  // Foto do banner de noivos (opcional). Ex.: "img/banner/noivos.jpg"
+  // Deixe "" para usar a ilustração de alianças.
+  bannerNoivos: "",
 };
 
 window.HJ_CATEGORIAS = {
@@ -50,6 +54,7 @@ window.HJ_PRODUTOS = [
     preco: null,
     descricao: "Solitário de garras finas que valoriza a pedra central. Um clássico para pedidos e ocasiões especiais.",
     selos: ["Mais vendido"],
+    noivos: true,
     fotos: [],
   },
   {
@@ -61,6 +66,7 @@ window.HJ_PRODUTOS = [
     preco: null,
     descricao: "Meia aliança cravejada, perfeita para usar sozinha ou compondo com o solitário.",
     selos: [],
+    noivos: true,
     fotos: [],
   },
   {
@@ -83,6 +89,7 @@ window.HJ_PRODUTOS = [
     preco: null,
     descricao: "Aliança abaulada com acabamento polido e conforto interno. Vendida em par.",
     selos: [],
+    noivos: true,
     fotos: [],
   },
   {
@@ -94,6 +101,7 @@ window.HJ_PRODUTOS = [
     preco: null,
     descricao: "Acabamento fosco com friso central polido. Gravação interna inclusa.",
     selos: [],
+    noivos: true,
     fotos: [],
   },
   {
@@ -105,6 +113,7 @@ window.HJ_PRODUTOS = [
     preco: null,
     descricao: "Corrente fina com pingente em formato de gota. Leve para usar todos os dias.",
     selos: ["Novidade"],
+    noivos: true,
     fotos: [],
   },
   {
@@ -127,6 +136,7 @@ window.HJ_PRODUTOS = [
     preco: null,
     descricao: "Par de brincos em gota com tarraxa segura. Elegância discreta.",
     selos: [],
+    noivos: true,
     fotos: [],
   },
   {

@@ -1,7 +1,9 @@
 /* =============================================================
-   HERNANI JOIAS · LÓGICA DO CATÁLOGO
-   - Monta a grade a partir de data/produtos.js
-   - Filtro por categoria + busca
+   HERNANI JOIAS · LÓGICA DO CATÁLOGO (v2)
+   - Monta menu, filtros e grade a partir de data/produtos.js
+   - Filtros: categoria, coleção Noivos, Novidades, Favoritos e busca
+   - Ordenação: relevância, novidades, nome, preço
+   - Favoritos salvos no próprio navegador (localStorage)
    - Galeria (lightbox) com todas as fotos do modelo:
      setas, miniaturas, teclado (← → Esc) e deslizar no celular
    - Link direto para um modelo: index.html#modelo=<id>
@@ -24,9 +26,35 @@
     pingente: "img/placeholders/pingente.svg",
   };
   var PLACEHOLDER_PADRAO = "img/placeholders/anel.svg";
+  var CHAVE_FAVORITOS = "hj-favoritos";
 
   var $ = function (sel) { return document.querySelector(sel); };
-  var estado = { categoria: "todas", busca: "" };
+  var $$ = function (sel, raiz) { return Array.prototype.slice.call((raiz || document).querySelectorAll(sel)); };
+
+  var estado = { categoria: "todas", noivos: false, novidades: false, favoritos: false, busca: "", ordem: "relevancia" };
+
+  /* ---------- favoritos ---------- */
+  var favoritos = {};
+  try { (JSON.parse(localStorage.getItem(CHAVE_FAVORITOS)) || []).forEach(function (id) { favoritos[id] = true; }); } catch (e) { /* sem localStorage */ }
+  function salvarFavoritos() {
+    try { localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(Object.keys(favoritos))); } catch (e) { /* ignora */ }
+    var n = Object.keys(favoritos).length;
+    var badge = $("#qtd-favoritos");
+    badge.textContent = n;
+    badge.hidden = n === 0;
+  }
+  function alternarFavorito(id) {
+    if (favoritos[id]) delete favoritos[id]; else favoritos[id] = true;
+    salvarFavoritos();
+    $$('.card__fav[data-id="' + id + '"]').forEach(function (b) { marcarFav(b, id); });
+    if (lb.prod && lb.prod.id === id) marcarFavLightbox();
+    if (estado.favoritos) renderizar();
+  }
+  function marcarFav(btn, id) {
+    var on = !!favoritos[id];
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", (on ? "Remover dos favoritos: " : "Adicionar aos favoritos: ") + btn.dataset.nome);
+  }
 
   /* ---------- utilidades ---------- */
   function normalizar(txt) {
@@ -36,6 +64,7 @@
     if (typeof p !== "number") return "Sob consulta";
     return p.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   }
+  function ehNovidade(p) { return (p.selos || []).indexOf("Novidade") !== -1; }
   function fotosDe(prod) {
     if (prod.fotos && prod.fotos.length) {
       return prod.fotos.map(function (src) { return { src: src, ilustrativa: false }; });
@@ -48,109 +77,214 @@
   function linkContato(prod) {
     var msg = "Olá! Vi no catálogo da " + (CONFIG.loja || "loja") + " e tenho interesse no modelo: " +
       prod.nome + " (" + prod.id + ").";
-    if (CONFIG.whatsapp) {
-      return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
-    }
+    if (CONFIG.whatsapp) return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
     return "https://ig.me/m/" + (CONFIG.instagram || "hernanijoias");
   }
   // Se uma foto não existir (caminho errado), mostra a ilustração da categoria
   function comFallback(img, prod) {
-    img.onerror = function () {
-      img.onerror = null;
-      img.src = PLACEHOLDER[prod.categoria] || PLACEHOLDER_PADRAO;
-    };
+    img.onerror = function () { img.onerror = null; img.src = PLACEHOLDER[prod.categoria] || PLACEHOLDER_PADRAO; };
+  }
+  function irParaCatalogo() {
+    $("#catalogo").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ---------- filtros ---------- */
-  function montarFiltros() {
-    var usadas = {};
-    PRODUTOS.forEach(function (p) { usadas[p.categoria] = true; });
-    var opcoes = [["todas", "Todas"]];
-    Object.keys(CATEGORIAS).forEach(function (k) { if (usadas[k]) opcoes.push([k, CATEGORIAS[k]]); });
+  /* ---------- menu de categorias (topo) ---------- */
+  var categoriasUsadas = Object.keys(CATEGORIAS).filter(function (k) {
+    return PRODUTOS.some(function (p) { return p.categoria === k; });
+  });
 
-    var box = $("#filtros");
-    box.innerHTML = "";
-    opcoes.forEach(function (o) {
+  function montarMenu() {
+    var ul = $("#menu-categorias");
+    var itens = [{ id: "noivos", nome: "Noivos", destaque: true }, { id: "todas", nome: "Todas as joias" }]
+      .concat(categoriasUsadas.map(function (k) { return { id: k, nome: CATEGORIAS[k] }; }));
+    itens.forEach(function (it) {
+      var li = document.createElement("li");
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "chip";
-      b.textContent = o[1];
-      b.dataset.cat = o[0];
-      b.setAttribute("aria-pressed", String(o[0] === estado.categoria));
+      b.className = "nav__link" + (it.destaque ? " nav__link--destaque" : "");
+      b.textContent = it.nome;
+      b.dataset.menu = it.id;
       b.addEventListener("click", function () {
-        estado.categoria = o[0];
-        box.querySelectorAll(".chip").forEach(function (c) {
-          c.setAttribute("aria-pressed", String(c.dataset.cat === estado.categoria));
-        });
-        renderizar();
+        if (it.id === "noivos") aplicar({ categoria: "todas", noivos: true, novidades: false, favoritos: false });
+        else aplicar({ categoria: it.id, noivos: false, novidades: false, favoritos: false });
+        irParaCatalogo();
       });
-      box.appendChild(b);
+      li.appendChild(b);
+      ul.appendChild(li);
     });
+  }
+
+  /* ---------- filtros laterais ---------- */
+  function montarFiltros() {
+    var box = $("#filtro-categorias");
+    var opcoes = [["todas", "Todas"]].concat(categoriasUsadas.map(function (k) { return [k, CATEGORIAS[k]]; }));
+    opcoes.forEach(function (o) {
+      var qtd = o[0] === "todas" ? PRODUTOS.length : PRODUTOS.filter(function (p) { return p.categoria === o[0]; }).length;
+      var label = document.createElement("label");
+      label.className = "check";
+      label.innerHTML = '<input type="radio" name="categoria"><span></span><small></small>';
+      var input = label.querySelector("input");
+      input.value = o[0];
+      label.querySelector("span").textContent = o[1];
+      label.querySelector("small").textContent = qtd;
+      input.addEventListener("change", function () { aplicar({ categoria: o[0] }); });
+      box.appendChild(label);
+    });
+    $("#filtro-noivos").addEventListener("change", function (e) { aplicar({ noivos: e.target.checked }); });
+    $("#filtro-novidades").addEventListener("change", function (e) { aplicar({ novidades: e.target.checked }); });
+    $("#filtro-favoritos").addEventListener("change", function (e) { aplicar({ favoritos: e.target.checked }); });
+    $("#limpar-filtros").addEventListener("click", limpar);
+    $("#limpar-vazio").addEventListener("click", limpar);
+    $("#ordenar").addEventListener("change", function (e) { aplicar({ ordem: e.target.value }); });
+
+    // gaveta de filtros no celular
+    var painel = $("#filtros"), fundo = $("#filtros-fundo");
+    function abrirGaveta() { painel.classList.add("is-open"); fundo.hidden = false; document.body.classList.add("no-scroll"); $("#fechar-filtros").focus(); }
+    function fecharGaveta() { painel.classList.remove("is-open"); fundo.hidden = true; document.body.classList.remove("no-scroll"); }
+    $("#abrir-filtros").addEventListener("click", abrirGaveta);
+    $("#fechar-filtros").addEventListener("click", fecharGaveta);
+    $("#aplicar-filtros").addEventListener("click", fecharGaveta);
+    fundo.addEventListener("click", fecharGaveta);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && painel.classList.contains("is-open")) fecharGaveta(); });
+  }
+
+  function limpar() {
+    $("#busca").value = "";
+    aplicar({ categoria: "todas", noivos: false, novidades: false, favoritos: false, busca: "" });
+  }
+
+  function aplicar(mudancas) {
+    Object.keys(mudancas).forEach(function (k) { estado[k] = mudancas[k]; });
+    sincronizarControles();
+    renderizar();
+  }
+
+  function sincronizarControles() {
+    $$('input[name="categoria"]').forEach(function (i) { i.checked = i.value === estado.categoria; });
+    $("#filtro-noivos").checked = estado.noivos;
+    $("#filtro-novidades").checked = estado.novidades;
+    $("#filtro-favoritos").checked = estado.favoritos;
+    $("#ordenar").value = estado.ordem;
+    $("#ver-favoritos").setAttribute("aria-pressed", String(estado.favoritos));
+    var ativo = estado.favoritos ? "" : estado.noivos && estado.categoria === "todas" ? "noivos" : estado.noivos ? "" : estado.categoria;
+    $$(".nav__link").forEach(function (b) { b.setAttribute("aria-current", String(b.dataset.menu === ativo)); });
+  }
+
+  function tituloAtual() {
+    if (estado.favoritos) return "Meus favoritos";
+    var cat = estado.categoria !== "todas" ? CATEGORIAS[estado.categoria] : "";
+    if (estado.noivos) return cat ? cat + " · Noivos" : "Coleção Noivos";
+    if (estado.novidades) return cat ? cat + " · Novidades" : "Novidades";
+    return cat || "Todas as joias";
   }
 
   /* ---------- grade ---------- */
-  function renderizar() {
+  function filtrarEOrdenar() {
     var termo = normalizar(estado.busca);
-    var lista = PRODUTOS.filter(function (p) {
-      var okCat = estado.categoria === "todas" || p.categoria === estado.categoria;
-      var okBusca = !termo || normalizar(p.nome + " " + p.material + " " + (CATEGORIAS[p.categoria] || "")).indexOf(termo) !== -1;
-      return okCat && okBusca;
+    var lista = PRODUTOS.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) {
+      var p = x.p;
+      if (estado.categoria !== "todas" && p.categoria !== estado.categoria) return false;
+      if (estado.noivos && !p.noivos) return false;
+      if (estado.novidades && !ehNovidade(p)) return false;
+      if (estado.favoritos && !favoritos[p.id]) return false;
+      if (termo && normalizar(p.nome + " " + p.material + " " + (CATEGORIAS[p.categoria] || "") + " " + (p.descricao || "")).indexOf(termo) === -1) return false;
+      return true;
+    });
+    var semPreco = function (v) { return typeof v === "number" ? v : null; };
+    lista.sort(function (a, b) {
+      switch (estado.ordem) {
+        case "novidades": return (ehNovidade(b.p) - ehNovidade(a.p)) || (b.i - a.i);
+        case "nome": return a.p.nome.localeCompare(b.p.nome, "pt-BR");
+        case "menor":
+        case "maior":
+          var pa = semPreco(a.p.preco), pb = semPreco(b.p.preco);
+          if (pa === null && pb === null) return a.i - b.i;
+          if (pa === null) return 1;   // "Sob consulta" vai para o fim
+          if (pb === null) return -1;
+          return estado.ordem === "menor" ? pa - pb : pb - pa;
+        default: return a.i - b.i;
+      }
+    });
+    return lista.map(function (x) { return x.p; });
+  }
+
+  function criarCard(p, i) {
+    var fotos = fotosDe(p);
+    var li = document.createElement("li");
+    var card = document.createElement("article");
+    card.className = "card";
+    card.style.animationDelay = Math.min(i * 40, 400) + "ms";
+
+    var abrirBtn = document.createElement("button");
+    abrirBtn.type = "button";
+    abrirBtn.className = "card__open";
+    abrirBtn.setAttribute("aria-label", "Ver fotos de " + p.nome);
+
+    var media = document.createElement("div");
+    media.className = "card__media";
+    var img = document.createElement("img");
+    img.loading = "lazy"; img.decoding = "async";
+    img.alt = fotos[0].ilustrativa ? "Imagem ilustrativa de " + p.nome : p.nome;
+    comFallback(img, p);
+    img.src = fotos[0].src;
+    media.appendChild(img);
+    // segunda foto aparece ao passar o mouse (só quando há fotos reais)
+    if (!fotos[0].ilustrativa && fotos[1]) {
+      var img2 = document.createElement("img");
+      img2.className = "card__img2"; img2.loading = "lazy"; img2.alt = "";
+      comFallback(img2, p);
+      img2.src = fotos[1].src;
+      media.appendChild(img2);
+    }
+    if (p.selos && p.selos.length) {
+      var tag = document.createElement("span");
+      tag.className = "card__tag";
+      tag.textContent = p.selos[0];
+      media.appendChild(tag);
+    }
+    var qtd = document.createElement("span");
+    qtd.className = "card__photos";
+    qtd.textContent = "Ver " + fotos.length + (fotos.length === 1 ? " foto" : " fotos");
+    media.appendChild(qtd);
+
+    var body = document.createElement("div");
+    body.className = "card__body";
+    [["card__name", p.nome], ["card__mat", p.material], ["card__price", formatarPreco(p.preco)]].forEach(function (par) {
+      var el = document.createElement("span");
+      el.className = par[0];
+      el.textContent = par[1];
+      body.appendChild(el);
     });
 
+    abrirBtn.appendChild(media);
+    abrirBtn.appendChild(body);
+    abrirBtn.addEventListener("click", function () { abrir(p, 0, abrirBtn); });
+
+    var fav = document.createElement("button");
+    fav.type = "button";
+    fav.className = "card__fav";
+    fav.dataset.id = p.id;
+    fav.dataset.nome = p.nome;
+    fav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.7 5c2 0 3.3 1.1 4.3 2.5C12 6.1 13.3 5 15.3 5c3.2 0 5.1 3.3 3.7 6.4-2 4.2-7 8.6-7 8.6z"/></svg>';
+    marcarFav(fav, p.id);
+    fav.addEventListener("click", function () { alternarFavorito(p.id); });
+
+    card.appendChild(abrirBtn);
+    card.appendChild(fav);
+    li.appendChild(card);
+    return li;
+  }
+
+  function renderizar() {
+    var lista = filtrarEOrdenar();
     var grade = $("#grade");
     grade.innerHTML = "";
-    lista.forEach(function (p, i) {
-      var fotos = fotosDe(p);
-      var li = document.createElement("li");
-      var card = document.createElement("button");
-      card.type = "button";
-      card.className = "card";
-      card.style.animationDelay = Math.min(i * 40, 400) + "ms";
-      card.setAttribute("aria-label", "Ver fotos de " + p.nome);
-
-      var media = document.createElement("div");
-      media.className = "card__media";
-      var img = document.createElement("img");
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.alt = fotos[0].ilustrativa ? "Imagem ilustrativa de " + p.nome : p.nome;
-      comFallback(img, p);
-      img.src = fotos[0].src;
-      media.appendChild(img);
-
-      if (p.selos && p.selos.length) {
-        var tag = document.createElement("span");
-        tag.className = "card__tag";
-        tag.textContent = p.selos[0];
-        media.appendChild(tag);
-      }
-      var qtd = document.createElement("span");
-      qtd.className = "card__photos";
-      qtd.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg>';
-      qtd.appendChild(document.createTextNode(fotos.length + (fotos.length === 1 ? " foto" : " fotos")));
-      media.appendChild(qtd);
-
-      var body = document.createElement("div");
-      body.className = "card__body";
-      [["card__cat", CATEGORIAS[p.categoria] || p.categoria],
-       ["card__name", p.nome],
-       ["card__mat", p.material],
-       ["card__price", formatarPreco(p.preco)]].forEach(function (par) {
-        var el = document.createElement("span");
-        el.className = par[0];
-        el.textContent = par[1];
-        body.appendChild(el);
-      });
-
-      card.appendChild(media);
-      card.appendChild(body);
-      card.addEventListener("click", function () { abrir(p, 0, card); });
-      li.appendChild(card);
-      grade.appendChild(li);
-    });
-
+    lista.forEach(function (p, i) { grade.appendChild(criarCard(p, i)); });
+    var titulo = tituloAtual();
+    $("#titulo-lista").textContent = titulo;
+    $("#trilha-atual").textContent = titulo;
     $("#vazio").hidden = lista.length > 0;
-    $("#contagem").textContent = lista.length + (lista.length === 1 ? " modelo" : " modelos");
+    $("#contagem").textContent = lista.length + (lista.length === 1 ? " produto" : " produtos");
   }
 
   /* ---------- galeria ---------- */
@@ -160,18 +294,26 @@
     prod: null, fotos: [], idx: 0, origem: null,
   };
 
+  function marcarFavLightbox() {
+    var on = !!favoritos[lb.prod.id];
+    var b = $("#lb-favorito");
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "Nos seus favoritos ♥" : "Adicionar aos favoritos";
+  }
+
   function abrir(prod, idx, origem) {
     lb.prod = prod;
     lb.fotos = fotosDe(prod);
     lb.origem = origem || null;
 
-    $("#lb-cat").textContent = CATEGORIAS[prod.categoria] || prod.categoria;
+    $("#lb-cat").textContent = (CATEGORIAS[prod.categoria] || prod.categoria) + (prod.noivos ? " · Noivos" : "");
     $("#lb-nome").textContent = prod.nome;
     $("#lb-material").textContent = prod.material + (prod.peso ? " · " + prod.peso : "");
     $("#lb-preco").textContent = formatarPreco(prod.preco);
     $("#lb-desc").textContent = prod.descricao || "";
     $("#lb-contato").href = linkContato(prod);
     $("#lb-contato").textContent = CONFIG.whatsapp ? "Tenho interesse · WhatsApp" : "Tenho interesse · Instagram";
+    marcarFavLightbox();
 
     lb.thumbs.innerHTML = "";
     lb.fotos.forEach(function (f, i) {
@@ -210,7 +352,7 @@
     lb.img.alt = (f.ilustrativa ? "Imagem ilustrativa de " : "") + lb.prod.nome + ", foto " + (lb.idx + 1) + " de " + n;
     lb.badge.hidden = !f.ilustrativa;
     lb.counter.textContent = (lb.idx + 1) + " / " + n;
-    lb.thumbs.querySelectorAll(".thumb").forEach(function (t, j) {
+    $$(".thumb", lb.thumbs).forEach(function (t, j) {
       t.setAttribute("aria-selected", String(j === lb.idx));
       if (j === lb.idx && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "center" });
     });
@@ -226,7 +368,8 @@
 
   lb.prev.addEventListener("click", function () { mostrar(lb.idx - 1); });
   lb.next.addEventListener("click", function () { mostrar(lb.idx + 1); });
-  lb.el.querySelectorAll("[data-fechar]").forEach(function (b) { b.addEventListener("click", fechar); });
+  $$("[data-fechar]", lb.el).forEach(function (b) { b.addEventListener("click", fechar); });
+  $("#lb-favorito").addEventListener("click", function () { alternarFavorito(lb.prod.id); });
 
   document.addEventListener("keydown", function (e) {
     if (lb.el.hidden) return;
@@ -235,8 +378,7 @@
     else if (e.key === "ArrowRight") mostrar(lb.idx + 1);
     else if (e.key === "Tab") {
       // mantém o foco dentro da galeria
-      var foc = lb.el.querySelectorAll("button:not([hidden]), a[href]");
-      var vis = Array.prototype.filter.call(foc, function (x) { return x.offsetParent !== null; });
+      var vis = $$("button:not([hidden]), a[href]", lb.el).filter(function (x) { return x.offsetParent !== null; });
       if (!vis.length) return;
       var prim = vis[0], ult = vis[vis.length - 1];
       if (e.shiftKey && document.activeElement === prim) { e.preventDefault(); ult.focus(); }
@@ -247,9 +389,7 @@
   // deslizar (swipe) no celular
   var toqueX = null, toqueY = null;
   var stage = $("#lb-stage");
-  stage.addEventListener("touchstart", function (e) {
-    toqueX = e.touches[0].clientX; toqueY = e.touches[0].clientY;
-  }, { passive: true });
+  stage.addEventListener("touchstart", function (e) { toqueX = e.touches[0].clientX; toqueY = e.touches[0].clientY; }, { passive: true });
   stage.addEventListener("touchend", function (e) {
     if (toqueX === null) return;
     var dx = e.changedTouches[0].clientX - toqueX;
@@ -258,16 +398,53 @@
     toqueX = toqueY = null;
   });
 
-  /* ---------- busca ---------- */
+  /* ---------- busca (lupa do topo) ---------- */
+  var botaoBusca = $("#abrir-busca"), barraBusca = $("#barra-busca");
+  botaoBusca.addEventListener("click", function () {
+    var abrirBusca = barraBusca.hidden;
+    barraBusca.hidden = !abrirBusca;
+    botaoBusca.setAttribute("aria-expanded", String(abrirBusca));
+    if (abrirBusca) $("#busca").focus();
+  });
   var timer;
   $("#busca").addEventListener("input", function (e) {
     clearTimeout(timer);
-    timer = setTimeout(function () { estado.busca = e.target.value; renderizar(); }, 120);
+    // a busca procura em todo o catálogo, sem os filtros anteriores
+    timer = setTimeout(function () {
+      var m = { busca: e.target.value };
+      if (e.target.value) { m.categoria = "todas"; m.noivos = false; m.novidades = false; m.favoritos = false; }
+      aplicar(m);
+    }, 150);
+  });
+  $("#busca").addEventListener("keydown", function (e) { if (e.key === "Enter") irParaCatalogo(); });
+
+  /* ---------- favoritos no topo ---------- */
+  $("#ver-favoritos").addEventListener("click", function () {
+    aplicar({ favoritos: !estado.favoritos });
+    irParaCatalogo();
   });
 
-  /* ---------- contato no topo ---------- */
-  var contatoTopo = document.querySelector("[data-contato]");
-  if (contatoTopo && CONFIG.whatsapp) contatoTopo.href = "https://wa.me/" + CONFIG.whatsapp;
+  /* ---------- banner e atalhos de noivos ---------- */
+  $$("[data-colecao='noivos']").forEach(function (b) {
+    b.addEventListener("click", function () {
+      aplicar({ categoria: "todas", noivos: true, novidades: false, favoritos: false });
+      irParaCatalogo();
+    });
+  });
+  $$(".tile[data-categoria]").forEach(function (t) {
+    t.addEventListener("click", function () {
+      aplicar({ categoria: t.dataset.categoria, noivos: t.hasAttribute("data-noivos"), novidades: false, favoritos: false });
+      irParaCatalogo();
+    });
+  });
+  if (CONFIG.bannerNoivos) {
+    var arte = $("#banner-arte");
+    arte.classList.add("banner__art--foto");
+    var bimg = arte.querySelector("img");
+    bimg.onerror = function () { bimg.onerror = null; bimg.src = "img/banner/aliancas.svg"; arte.classList.remove("banner__art--foto"); };
+    bimg.src = CONFIG.bannerNoivos;
+    bimg.alt = "Casal de noivos com joias Hernani Joias";
+  }
 
   /* ---------- link direto para um modelo ---------- */
   function abrirPeloHash() {
@@ -278,7 +455,10 @@
     if (p) abrir(p, 0);
   }
 
+  montarMenu();
   montarFiltros();
+  salvarFavoritos();
+  sincronizarControles();
   renderizar();
   abrirPeloHash();
 })();

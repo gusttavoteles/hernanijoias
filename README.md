@@ -5,11 +5,20 @@ Site estático (HTML, CSS e JavaScript puros), sem dependências e pronto para p
 
 ## O que o catálogo faz
 
-- **Grade de joias** responsiva: 2 colunas no celular, 3 no tablet e 4 no computador.
+Visual claro e minimalista de joalheria (fundo branco, tipografia serifada espaçada, fotos em fundo off-white),
+com o layout de uma vitrine de e-commerce de joias como referência.
+
+- **Cabeçalho**: logo HJ no canto superior esquerdo, **HERNANI JOIAS** centralizado, ícones de busca,
+  favoritos e Instagram à direita, e menu de categorias logo abaixo.
+- **Banner de noivos** ("O seu para sempre começa com um sim") com botão que abre a coleção Noivos.
+- **Atalhos "Para o grande dia"**: Alianças, Solitários, Brincos e Colares para noiva.
+- **Grade de joias** responsiva: 2 colunas no celular e 3 no computador.
+- **Filtros** na lateral (no celular, numa gaveta pelo botão "Filtrar"): categoria, coleção Noivos,
+  Novidades e Meus favoritos. **Ordenação** por relevância, novidades, nome ou preço.
+- **Favoritos**: o coração em cada joia salva o modelo no navegador do cliente.
 - **Galeria por modelo**: ao tocar/clicar na foto, abre uma janela com **todas as fotos daquele modelo**,
   com setas, miniaturas, contador (ex.: 2 / 3), teclado (← → e Esc) e deslizar com o dedo no celular.
-- **Filtro por categoria** (Anéis, Alianças, Colares, Brincos, Pulseiras, Pingentes) e **busca** por nome ou material
-  (ignora acentos).
+- **Busca** pela lupa do topo, por nome, material ou descrição (ignora acentos).
 - **Botão "Tenho interesse"** em cada modelo: abre o WhatsApp com a mensagem pronta citando o modelo
   ou, se o WhatsApp não estiver configurado, a conversa do Instagram.
 - **Link direto para um modelo**: `index.html#modelo=<id>` já abre a galeria daquele modelo (bom para compartilhar).
@@ -21,12 +30,15 @@ Site estático (HTML, CSS e JavaScript puros), sem dependências e pronto para p
 
 | Papel | Cor | Uso |
 |---|---|---|
-| Preto ônix | `#0B0B0C` / `#141416` | Fundo principal e cards |
-| Dourado (da logo HJ) | `#F6D86B` → `#E5A925` → `#A9730F` | Títulos, botões, destaques |
-| Champanhe / marfim | `#F4EDE1` | Cor complementar: textos, selos e a seção "A loja" |
+| Branco | `#FFFFFF` | Fundo principal |
+| Off-white | `#F8F6F2` | Fundo das fotos, galeria e diferenciais |
+| Champanhe | `#EFE8DC` | Banner de noivos e linhas |
+| Grafite / preto | `#1C1B19` / `#141414` | Textos, botões e faixa superior |
+| Dourado (da logo HJ) | `#D9A021` e `#9C6A0E` (texto) | Destaques, selos, favoritos, menu ativo |
 
 Tipografia: **Cormorant Garamond** (títulos, elegante e serifada) + **Inter** (textos, leitura fácil).
-A logo (monograma HJ dourado) está em `img/logo/` e também é usada como favicon e ícone do celular.
+A logo (monograma HJ dourado) está em `img/logo/`. No site é usada a versão com fundo transparente
+(`hj-logo-transparente.png`), feita a partir da logo original para combinar com o fundo branco.
 
 ## Estrutura de pastas
 
@@ -36,6 +48,7 @@ css/style.css           Estilos (paleta e layout)
 js/app.js               Grade, filtros, busca e galeria
 data/produtos.js        >>> DADOS DAS JOIAS (o arquivo que você edita) <<<
 img/logo/               Logo HJ, favicon e ícones
+img/banner/             Ilustração do banner de noivos (e a foto, quando houver)
 img/placeholders/       Imagens ilustrativas por categoria
 img/produtos/           Coloque aqui as fotos reais (uma pasta por modelo)
 .nojekyll               Faz o GitHub Pages servir os arquivos como estão
@@ -71,8 +84,20 @@ Copie um bloco `{ ... }` em `data/produtos.js`, cole logo abaixo e altere os cam
 | `peso` | `"2,4 g"` | Deixe `""` para não mostrar |
 | `preco` | `1890` ou `null` | `null` mostra "Sob consulta" |
 | `descricao` | `"..."` | Texto curto da galeria |
-| `selos` | `["Novidade"]` | Opcional, aparece no canto da foto |
+| `selos` | `["Novidade"]` | Opcional, aparece no canto da foto. "Novidade" também ativa o filtro Novidades |
+| `noivos` | `true` | Opcional, coloca o modelo na coleção Noivos |
 | `fotos` | `[...]` | Veja a seção acima |
+
+## Trocar a ilustração do banner de noivos por uma foto
+
+Salve a foto em `img/banner/` (de preferência horizontal, 4:3, por volta de 1600 × 1200 px) e informe o caminho
+no topo de `data/produtos.js`:
+
+```js
+bannerNoivos: "img/banner/noivos.jpg",
+```
+
+Use apenas fotos próprias da loja ou com direito de uso.
 
 ## Configurar o WhatsApp
 

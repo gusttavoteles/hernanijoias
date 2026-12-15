@@ -3,6 +3,34 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [2.0.0] · 2026-12-15
+
+Novo visual claro, com o layout de uma vitrine de joalheria online como referência
+(nenhum texto, imagem ou marca de terceiros foi copiado).
+
+### Alterado
+- Paleta trocada de preto e dourado para **branca**: branco, off-white, champanhe, grafite e detalhes
+  em dourado da logo.
+- Cabeçalho: **logo HJ no canto superior esquerdo** e **"HERNANI JOIAS" centralizado**; ícones de busca,
+  favoritos e Instagram à direita; menu de categorias em caixa alta logo abaixo; faixa preta de aviso no topo.
+- Cards no estilo vitrine: foto em fundo off-white, nome em serifa centralizado, material e preço;
+  ao passar o mouse aparece "Ver N fotos" e, com fotos reais, a 2ª foto do modelo.
+- Galeria (lightbox) em tons claros, com botão de favoritar.
+- Busca passou para a lupa do topo e procura em todo o catálogo.
+- Imagens ilustrativas refeitas em fundo claro.
+
+### Adicionado
+- **Banner de noivos** ("O seu para sempre começa com um sim") com ilustração de alianças entrelaçadas
+  (`img/banner/aliancas.svg`) e botão para a coleção Noivos. A foto pode ser trocada em `bannerNoivos`.
+- Seção **"Para o grande dia"** com atalhos para Alianças, Solitários, Brincos e Colares para noiva.
+- **Filtros laterais** (gaveta no celular): categoria com contagem, Noivos, Novidades e Meus favoritos.
+- **Ordenação**: relevância, novidades, nome, menor e maior preço ("Sob consulta" vai para o fim).
+- **Favoritos** salvos no navegador, com contador no ícone do topo.
+- Trilha de navegação (Início / categoria) e título da lista que muda conforme o filtro.
+- Seção de diferenciais (ouro 18k, embalagem para presente, atendimento).
+- `img/logo/hj-logo-transparente.png`: logo HJ com fundo transparente para o fundo branco.
+- Campo `noivos: true` nos modelos e `bannerNoivos` na configuração (`data/produtos.js`).
+
 ## [1.0.0] · 2026-12-15
 
 ### Criado
