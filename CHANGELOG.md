@@ -3,6 +3,19 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.2.0] · 2026-12-15
+
+### Adicionado
+- **13 modelos novos de alianças** com fotos de estúdio (fundo branco e preto, logo HJ no topo), feitos a partir
+  das fotos enviadas pela loja, com o selo "Novidade" e botão "Fazer pedido" pelo WhatsApp:
+  Par de Alianças Largas com Frisos e Pedras, Delicadas com Pedras, Chanfradas com Anel Solitário,
+  Chanfradas Largas, com Frisos e Pedras Laterais, com Friso e Volta Cravejada, Finas com Pedras em Onda,
+  Retas com Fileira de Pedras, Escovadas com Friso, Côncavas Polidas, com Frisos e Recortes,
+  com Aparador Cravejado e o Trio de Alianças com Anel Solitário.
+- 9 fotos tiveram a peça recortada do fundo; 4 fotos (alianças em estojo ou sobre pedra) mantiveram
+  o cenário original, tratadas e emolduradas no mesmo layout.
+- Nenhuma dessas fotos tem marca de outra joalheria; as fotos com "VIVARA" gravado nas peças não foram usadas.
+
 ## [4.1.0] · 2026-12-15
 
 ### Alterado
