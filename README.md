@@ -139,5 +139,5 @@ Veja o [CHANGELOG.md](CHANGELOG.md).
 
 ## Versões salvas
 
-O estado do site antes da skill de UI/UX está guardado na tag `v4.6.0-catalogo-atual`.
+O estado do site antes da skill de UI/UX (catálogo 4.6.0) fica guardado no commit `340d63c` da `main`.
 O que ela contém e como voltar a ela está em [docs/VERSOES.md](docs/VERSOES.md).

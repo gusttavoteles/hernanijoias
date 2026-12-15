@@ -2,13 +2,15 @@
 
 Pontos do site guardados para poder voltar a eles depois, se for preciso.
 
-## v4.6.0-catalogo-atual · 2026-12-15
+## Catálogo 4.6.0 · 2026-12-15
 
 Estado do site antes de adicionar a skill de UI/UX ao repositório e antes de qualquer mudança de visual feita com ela.
 
-- **Tag:** `v4.6.0-catalogo-atual`
-- **Commit:** `340d63c320be3951aedd3416b82a7f9e36a36df9` (merge do PR #8 na `main`)
-- **Ver no GitHub:** https://github.com/gusttavoteles/hernanijoias/tree/v4.6.0-catalogo-atual
+- **Commit:** `340d63c320be3951aedd3416b82a7f9e36a36df9` (merge do PR #8 na `main`). Ele fica para sempre no
+  histórico da `main`, então serve como ponto de volta.
+- **Ver no GitHub:** https://github.com/gusttavoteles/hernanijoias/tree/340d63c320be3951aedd3416b82a7f9e36a36df9
+- **Tag (opcional):** para dar um nome fácil a esse ponto, crie no GitHub em **Releases → Draft a new release**,
+  com a tag `v4.6.0-catalogo-atual` apontando para o commit acima. Os comandos abaixo funcionam com ou sem a tag.
 
 ### O que essa versão tem
 
@@ -26,14 +28,14 @@ O histórico completo de cada mudança até aqui está no [CHANGELOG.md](../CHAN
 
 ### Como voltar a essa versão
 
-**Só olhar ou baixar:** abra o link da tag acima e use **Code → Download ZIP**. Abrindo o `index.html` do ZIP
+**Só olhar ou baixar:** abra o link acima e use **Code → Download ZIP**. Abrindo o `index.html` do ZIP
 no navegador, o site aparece exatamente como era.
 
 **No computador, sem mexer na `main`:**
 
 ```bash
-git fetch --tags
-git switch -c volta-catalogo v4.6.0-catalogo-atual
+git fetch origin
+git switch -c volta-catalogo 340d63c
 ```
 
 **Voltar o site publicado para essa versão** (desfaz as mudanças posteriores com um commit novo, sem apagar histórico):
@@ -41,8 +43,8 @@ git switch -c volta-catalogo v4.6.0-catalogo-atual
 ```bash
 git switch main
 git pull
-git restore --source v4.6.0-catalogo-atual -- index.html css js data img
-git commit -m "Volta o site para a v4.6.0-catalogo-atual"
+git restore --source 340d63c -- index.html css js data img
+git commit -m "Volta o site para o catálogo 4.6.0"
 git push
 ```
 
