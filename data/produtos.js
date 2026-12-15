@@ -32,7 +32,7 @@ window.HJ_CONFIG = {
   whatsapp: "556291539754",
   // Foto do banner de noivos (opcional). Ex.: "img/banner/noivos.jpg"
   // Deixe "" para usar a ilustração de alianças.
-  bannerNoivos: "",
+  bannerNoivos: "img/banner/noivos.jpg",
 };
 
 window.HJ_CATEGORIAS = {
