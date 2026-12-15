@@ -3,6 +3,17 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.9.0] · 2026-12-15
+
+### Alterado
+- **Fotos mais nítidas primeiro.** Na ordem padrão (Relevância), as peças agora aparecem da foto mais nítida para a
+  mais suave, e dentro de cada peça a foto mais nítida virou a capa. A nitidez foi medida de forma objetiva em cada
+  foto publicada: nas bordas mais fortes da peça, a razão entre o Laplaciano e o gradiente (bordas finas e definidas
+  dão valor alto; fotos ampliadas de originais pequenos ou desfocados dão valor baixo). Peças com várias fotos usam a
+  nota da melhor foto.
+- No topo: Trio de Alianças com Anel Solitário, Par de Alianças com Aparador Cravejado, Trio Diamantado com Anel Solitário, Par de Alianças Chanfradas Largas, Par de Alianças Facetadas.
+- No fim: Par de Alianças Chanfradas Escovadas, Par de Alianças Diamantadas Quadriculadas, Par de Alianças Retas Finas, Par de Alianças Escovadas com Friso, Par de Alianças Lapidadas Geométricas.
+
 ## [4.8.0] · 2026-12-15
 
 ### Adicionado
