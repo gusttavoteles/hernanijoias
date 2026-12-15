@@ -3,6 +3,14 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.4.0] · 2026-12-15
+
+### Adicionado
+- **5 peças novas** com fotos de estúdio (fundo branco e preto, logo HJ), selo "Novidade" e botão de pedido:
+  Trio Diamantado com Anel Solitário, Par de Alianças Jateadas com Frisos e Pedras, Par de Alianças Largas
+  Jateadas com Coração Vazado, Par de Alianças Finas Tradicionais (foto no estojo, com o cenário tratado)
+  e Anel Diamantado Abaulado (categoria Anéis).
+
 ## [4.3.0] · 2026-12-15
 
 ### Adicionado
