@@ -813,6 +813,21 @@ window.HJ_PRODUTOS = [
     ],
   },
   {
+    id: "par-aliancas-retas-finas-chanfradas",
+    nome: "Par de Alianças Retas Finas Chanfradas",
+    categoria: "lisa",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças finas, retas e polidas, com bordas chanfradas. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-retas-finas-chanfradas/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-retas-finas-chanfradas/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "par-aliancas-abauladas-friso-central",
     nome: "Par de Alianças Abauladas com Friso Central",
     categoria: "friso",
@@ -859,6 +874,21 @@ window.HJ_PRODUTOS = [
       "img/produtos/par-aliancas-frisos-diagonais/6-fundo-preto.jpg",
       "img/produtos/par-aliancas-frisos-diagonais/1-fundo-branco.jpg",
       "img/produtos/par-aliancas-frisos-diagonais/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-abauladas-ponto-de-luz",
+    nome: "Par de Alianças Abauladas com Ponto de Luz",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças abauladas e polidas; a dela com uma pedra (ponto de luz). Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-abauladas-ponto-de-luz/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-abauladas-ponto-de-luz/2-fundo-preto.jpg",
     ],
   },
   {
@@ -1011,6 +1041,21 @@ window.HJ_PRODUTOS = [
     fotos: [
       "img/produtos/alianca-reta-friso-central/1-fundo-branco.jpg",
       "img/produtos/alianca-reta-friso-central/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aliancas-largas-jateadas-fileira-pedras",
+    nome: "Par de Alianças Largas Jateadas com Pedras",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças largas com faixas jateadas e frisos; a dela com fileira de pedras. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-largas-jateadas-fileira-pedras/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-largas-jateadas-fileira-pedras/2-fundo-preto.jpg",
     ],
   },
   {
