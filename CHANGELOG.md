@@ -3,6 +3,23 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.14.0] · 2026-12-17
+
+### Removido
+- **Modelos repetidos.** O catálogo passa de 101 para 96 modelos. Saíram 5 cards que repetiam a foto (ou a mesma
+  peça) de outro card; ficou sempre a versão com a foto mais limpa ou mais nítida:
+  - Par de Alianças Chanfradas Largas II (mesma foto de Par de Alianças Chanfradas Largas).
+  - Par de Alianças com Frisos e Pedras Laterais II (mesma foto de Par de Alianças com Frisos e Pedras Laterais).
+  - Par de Alianças Finas Gravadas com Pedras (mesma foto de Par de Alianças Delicadas com Pedras).
+  - Par de Alianças com Dois Frisos, foto no mármore (mesma peça e mesma foto de Par de Alianças com Frisos e
+    Recortes, que tem o recorte em estúdio, mais limpo).
+  - Par de Alianças com Friso Central e Pedra (mesma peça de Par de Alianças com Friso e Pedra Quadrada, que tem a
+    foto mais nítida).
+- **Foto repetida dentro de um card**: Par de Alianças com Dois Frisos mostrava também a foto do Par de Alianças
+  Jateadas com Dois Frisos, que é outro modelo (jateado). A foto saiu desse card e continua no card jateado.
+- `ferramentas/ordem-repetidos.json`, que mandava as cópias para o final, não é mais usado: fotos repetidas não
+  viram mais cards separados.
+
 ## [4.13.1] · 2026-12-15
 
 ### Alterado
