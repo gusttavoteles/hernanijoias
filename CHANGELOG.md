@@ -3,6 +3,16 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.15.0] · 2026-12-17
+
+### Adicionado
+- **4 modelos novos na primeira fileira** do catálogo, na linha de alianças largas em espiral: pares Espiral com
+  Gravação na Borda, Espiral Bicolor com Pedras, Espiral com Pirâmides e Pedras e Espiral Polidas com Pedras. Fotos
+  tratadas no padrão de estúdio (fundo branco e preto, logo HJ), com selo "Novidade" e miniaturas WebP.
+- Na edição das fotos: a marca de outra joalheria gravada nas bordas foi apagada, os nomes e a data gravados em um
+  dos pares foram removidos (dados pessoais de clientes) e a marca de outra loja na tampa do estojo foi cortada.
+  Os nomes dos modelos são descritivos e não usam o nome de outra marca.
+
 ## [4.14.0] · 2026-12-17
 
 ### Removido
