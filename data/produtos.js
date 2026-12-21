@@ -45,6 +45,51 @@ window.HJ_CATEGORIAS = {
 
 window.HJ_PRODUTOS = [
   {
+    id: "par-aliancas-ouro-rose-friso-pedras",
+    nome: "Par de Alianças em Ouro Rosé com Friso e Pedras",
+    categoria: "pedra",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Alianças em ouro rosé com bordas chanfradas e friso; a dela com pedras cravejadas em volta. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: true,
+    fotos: [
+      "img/produtos/par-aliancas-ouro-rose-friso-pedras/1-fundo-branco.jpg",
+      "img/produtos/par-aliancas-ouro-rose-friso-pedras/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "anel-espiral-ouro-rose-pedras",
+    nome: "Anel Espiral em Ouro Rosé com Pedras",
+    categoria: "anel",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Anel largo em espiral em ouro rosé, com bordas cravejadas de pedras. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: false,
+    fotos: [
+      "img/produtos/anel-espiral-ouro-rose-pedras/1-fundo-branco.jpg",
+      "img/produtos/anel-espiral-ouro-rose-pedras/2-fundo-preto.jpg",
+    ],
+  },
+  {
+    id: "par-aneis-espiral-tricolor-pedras",
+    nome: "Par de Anéis Espiral Tricolor e Cravejado",
+    categoria: "anel",
+    material: "Ouro 18k",
+    peso: "",
+    preco: null,
+    descricao: "Anéis largos em espiral com bordas em ouro amarelo: um todo cravejado de pedras e outro com frisos em ouro amarelo, branco e rosé. Peças feitas sob medida. Confira a disponibilidade no WhatsApp.",
+    selos: ["Novidade"],
+    noivos: false,
+    fotos: [
+      "img/produtos/par-aneis-espiral-tricolor-pedras/1-fundo-branco.jpg",
+      "img/produtos/par-aneis-espiral-tricolor-pedras/2-fundo-preto.jpg",
+    ],
+  },
+  {
     id: "par-aliancas-espiral-gravacao-borda",
     nome: "Par de Alianças Espiral com Gravação na Borda",
     categoria: "pedra",
