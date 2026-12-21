@@ -3,6 +3,15 @@
 Todas as mudanças relevantes do catálogo da Hernani Joias ficam registradas aqui.
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [4.16.0] · 2026-12-21
+
+### Adicionado
+- **3 modelos novos na primeira fileira** do catálogo: Par de Alianças em Ouro Rosé com Friso e Pedras, Anel
+  Espiral em Ouro Rosé com Pedras e Par de Anéis Espiral Tricolor e Cravejado. Fotos tratadas no padrão de estúdio
+  (fundo branco e preto, logo HJ), com selo "Novidade" e miniaturas WebP.
+- Na edição das fotos: a marca de outra joalheria gravada nas bordas dos anéis em espiral foi apagada. Os nomes dos
+  modelos são descritivos e não usam o nome de outra marca.
+
 ## [4.15.0] · 2026-12-17
 
 ### Adicionado
